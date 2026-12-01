@@ -7323,6 +7323,7 @@ if (!reducedMotion && !isEmbeddedFrame) {
         ? Math.max(-250, Math.min(250, Number(parts[1])))
         : 0;
       const customLabel = parts[2] || '';
+      const rawTarget = parts[3] || '';
       const isRemote = /^https?:\/\//i.test(rawPath);
       const encodedUrl = isRemote ? rawPath : encodeShowcasePath(rawPath);
       const kind = SHOWCASE_HTML_PATTERN.test(rawPath)
@@ -7338,9 +7339,16 @@ if (!reducedMotion && !isEmbeddedFrame) {
           : isLogo
             ? 1
             : 4 / 3;
+      const htmlUrl = kind === 'html'
+        ? encodedUrl
+        : rawTarget
+          ? (/^https?:\/\//i.test(rawTarget) ? rawTarget : encodeShowcasePath(rawTarget))
+          : null;
       entries.push({
         rawPath,
         encodedUrl,
+        htmlUrl,
+        hasCustomLabel: Boolean(customLabel),
         kind,
         isLogo,
         offsetY,
@@ -7371,12 +7379,30 @@ if (!reducedMotion && !isEmbeddedFrame) {
     const items = parseEntries(text);
     if (!items.length) return;
 
-    // Fetch local HTML titles once per unique HTML path
+    // Fetch local HTML titles and pair video previews with sibling .html pages when present
     items.forEach((item) => {
-      if (item.kind !== 'html' || /^https?:\/\//i.test(item.encodedUrl)) return;
-      discoverLocalHtmlTitle(item.encodedUrl).then((discovered) => {
-        if (discovered) item.title = discovered;
-      });
+      if (item.kind === 'html' && !/^https?:\/\//i.test(item.encodedUrl)) {
+        discoverLocalHtmlTitle(item.encodedUrl).then((discovered) => {
+          if (discovered && !item.hasCustomLabel) item.title = discovered;
+        });
+      } else if (item.kind === 'video') {
+        const resolveTitle = (targetUrl) => {
+          if (!targetUrl || /^https?:\/\//i.test(targetUrl) || item.hasCustomLabel) return;
+          discoverLocalHtmlTitle(targetUrl).then((discovered) => {
+            if (discovered) item.title = discovered;
+          });
+        };
+        if (item.htmlUrl) {
+          resolveTitle(item.htmlUrl);
+        } else if (!/^https?:\/\//i.test(item.rawPath) && /\/web-and-commerce\//i.test(item.rawPath)) {
+          const siblingHtml = encodeShowcasePath(item.rawPath.replace(VIDEO_RE, '.html'));
+          probeShowcaseHtml(siblingHtml).then((found) => {
+            if (!found) return;
+            item.htmlUrl = found;
+            resolveTitle(found);
+          });
+        }
+      }
     });
 
     section.hidden = false;
@@ -7451,14 +7477,18 @@ if (!reducedMotion && !isEmbeddedFrame) {
     const inspectCard = (cardObj) => {
       if (!cardObj || typeof openLightbox !== 'function') return;
       const { item, mediaEl } = cardObj;
-      if (item.kind === 'html') {
+      if (item.kind === 'html' || item.htmlUrl) {
+        const targetUrl = item.htmlUrl || item.encodedUrl;
+        const isRemoteTarget = /^https?:\/\//i.test(targetUrl);
         const proxy = document.createElement('div');
         proxy.className = 'showreel-web is-html-preview';
-        proxy.dataset.href = item.encodedUrl;
+        proxy.dataset.href = targetUrl;
         proxy._webEntry = {
-          href: item.encodedUrl,
-          htmlFile: item.encodedUrl,
-          label: item.title || item.sourceLabel
+          href: targetUrl,
+          externalHref: isRemoteTarget ? targetUrl : null,
+          htmlFile: isRemoteTarget ? null : targetUrl,
+          previewVideo: item.kind === 'video' ? item.encodedUrl : null,
+          label: item.hasCustomLabel ? item.title : (item.title || item.sourceLabel)
         };
         openLightbox(proxy);
         return;
@@ -7471,7 +7501,7 @@ if (!reducedMotion && !isEmbeddedFrame) {
     const ANGLE_STEP = 1.02;
     const TWIST = 1.12;
     const IDLE_MS = 450;
-    const AUTO_SPEED = 0.13;
+    const AUTO_SPEED = 0.2;
     const SMOOTHING = 0.5;
     const BLUR = 4;
     const FOV = 43;

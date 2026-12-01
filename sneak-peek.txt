@@ -3,15 +3,15 @@
 # Supports images (.webp, .png, .jpg, .svg), videos (.mp4, .webm), and live HTML pages (.html).
 # Optional format: path | offsetY (-250 to 250) | Custom Label
 
-sample-work/web-and-commerce/1 - Websites/1.html
-sample-work/poster-and-identity-system/1 - Promotion/1.webp
-sample-work/video-and-motion/2 - Short form/1.mp4
-sample-work/poster-and-identity-system/2 - Thumbnail/1.webp
-sample-work/web-and-commerce/1 - Websites/2.html
-sample-work/poster-and-identity-system/4 - Logo/1.svg
-sample-work/video-and-motion/1 - Logo/1.mp4
-sample-work/poster-and-identity-system/3 - Product listing/1.webp
-sample-work/web-and-commerce/1 - Websites/3.html
-sample-work/poster-and-identity-system/1 - Promotion/4.webp
-sample-work/video-and-motion/6 - 3D/1.mp4
-sample-work/poster-and-identity-system/2 - Thumbnail/2.webp
+sample-work/web-and-commerce/1 - Websites/1.mp4
+sample-work/poster-and-identity-system/1 - Promotion/7.webp
+sample-work/video-and-motion/7 - Raw vs Edited/1.mp4
+sample-work/poster-and-identity-system/3 - Product listing/5.webp
+sample-work/web-and-commerce/1 - Websites/2.mp4
+sample-work/poster-and-identity-system/1 - Promotion/17.webp
+sample-work/video-and-motion/1 - Logo/2.mp4
+sample-work/poster-and-identity-system/3 - Product listing/4.webp
+sample-work/web-and-commerce/1 - Websites/5.mp4
+sample-work/poster-and-identity-system/1 - Promotion/13.webp
+sample-work/video-and-motion/7 - Raw vs Edited/2.mp4
+sample-work/poster-and-identity-system/1 - Promotion/20.webp
