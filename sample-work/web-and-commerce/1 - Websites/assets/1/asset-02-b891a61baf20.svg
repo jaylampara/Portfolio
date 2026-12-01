@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 360 60" width="360" height="60" fill="none">
+  <title>Kinetix Wordmark Logo</title>
+  <g fill="#FFFFFF">
+    <!-- K -->
+    <path d="M0 0H12V23L34 0H49L25 25L50 56H35L16 32L12 36V56H0V0Z" />
+    <!-- I -->
+    <rect x="64" y="0" width="12" height="56" />
+    <!-- N -->
+    <path d="M94 0H106L132 36V0H144V56H132L106 20V56H94V0Z" />
+    <!-- E -->
+    <path d="M162 0H202V11H174V22H198V33H174V45H203V56H162V0Z" />
+    <!-- T -->
+    <path d="M216 0H260V11H244V56H232V11H216V0Z" />
+    <!-- I with Electric Lime Pulse Dot -->
+    <rect x="274" y="16" width="12" height="40" />
+    <circle cx="280" cy="6" r="6.5" fill="#C8FF00" />
+    <!-- X -->
+    <path d="M302 0H316L330 20L344 0H358L337 28L359 56H345L330 36L315 56H301L323 28L302 0Z" />
+  </g>
+</svg>

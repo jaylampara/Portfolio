@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>Kinetix Monogram Logo</title>
+  <defs>
+    <linearGradient id="limeGlow" x1="88" y1="52" x2="202" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8FF4D" />
+      <stop offset="100%" stop-color="#AEE600" />
+    </linearGradient>
+    <filter id="pulseGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Charcoal Rounded Container -->
+  <rect width="256" height="256" rx="56" fill="#111315" />
+
+  <!-- Subtle Biometric Axis Guides -->
+  <line x1="128" y1="24" x2="128" y2="232" stroke="#1E2226" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="24" y1="128" x2="232" y2="128" stroke="#1E2226" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Left Forward-Leaning K-Stem Chevron (Crisp White) -->
+  <path d="M62 54H98L114 128L98 202H62L78 128L62 54Z" fill="#FFFFFF" />
+
+  <!-- Right Intersecting Biometric Chevron (Electric Lime) -->
+  <path d="M196 54H156L110 128L156 202H196L150 128L196 54Z" fill="url(#limeGlow)" />
+
+  <!-- Central Biometric Pulse Node -->
+  <circle cx="114" cy="128" r="16" fill="#111315" />
+  <circle cx="114" cy="128" r="9.5" fill="#C8FF00" filter="url(#pulseGlow)" />
+</svg>

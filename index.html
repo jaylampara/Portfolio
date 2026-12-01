@@ -1074,6 +1074,15 @@ html[data-theme="light"] .coverflow-stage .project:not(.is-active) .coverflow-di
   overflow: hidden;
   isolation: isolate;
 }
+.hero-bg-cv {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
 .hp {
   position: absolute;
   z-index: 1;
@@ -1117,14 +1126,10 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(to right, var(--bg) 0, color-mix(in srgb, var(--bg) 72%, transparent) 14%, transparent 42%),
-    linear-gradient(to top, var(--bg) 0, transparent 26%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent) 0, transparent 16%);
+  background: none;
 }
 @media (min-width: 810px) {
-  html[data-theme="light"] .hp-fade { background: none; }
-  html[data-theme="light"] .hp-stage {
+  .hp-stage {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .45) 16%, #000 42%),
       linear-gradient(to top, transparent 0%, #000 24%),
@@ -1138,7 +1143,7 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   }
 }
 @media (min-width: 810px) and (max-width: 1099px) {
-  html[data-theme="light"] .hp-stage {
+  .hp-stage {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .28) 22%, rgba(0, 0, 0, .82) 56%, #000 78%),
       linear-gradient(to top, transparent 0%, #000 36%);
@@ -1266,11 +1271,6 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   .hero-copy { width: 74%; }
   .hero h1 { font-size: clamp(44px, 7.4vw, 66px); }
   .hero-row { flex-direction: column; align-items: flex-start; gap: 26px; }
-  .hp-fade {
-    background:
-      linear-gradient(to right, var(--bg) 0, color-mix(in srgb, var(--bg) 80%, transparent) 22%, color-mix(in srgb, var(--bg) 20%, transparent) 60%, transparent 80%),
-      linear-gradient(to top, var(--bg) 0, transparent 40%);
-  }
 }
 
 /* Mobile adaptation (matches reference .shh.is-ph < 810px) */
@@ -1278,10 +1278,15 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   .hero { min-height: 0; padding: 0; }
   .hp { left: 0; right: 0; top: 0; bottom: auto; height: min(118vw, 560px); }
   .hp-hud { left: 20px; right: 20px; top: 0; bottom: auto; height: min(118vw, 560px); }
-  .hp-fade {
-    background:
-      linear-gradient(to top, var(--bg) 0, color-mix(in srgb, var(--bg) 55%, transparent) 22%, transparent 48%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--bg) 82%, transparent) 0, transparent 22%);
+  .hp-stage {
+    -webkit-mask-image:
+      linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%),
+      linear-gradient(to bottom, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%),
+      linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-composite: intersect;
   }
   .hero-wrap { width: 100%; padding: 0 20px; }
   .hero-body { padding: calc(min(118vw, 560px) - 150px) 0 44px; align-items: flex-start; }
@@ -2502,6 +2507,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
 
     <main id="top">
       <section class="hero">
+        <canvas class="hero-bg-cv" aria-hidden="true"></canvas>
         <div class="hp" data-hero-portrait data-cur="read source">
           <div class="hp-stage">
             <img class="hp-img hp-img-dark" src="Profiles/Dark.webp" alt="Portrait of Jay Lampara" width="1024" height="1024" decoding="async" fetchpriority="high" draggable="false" />
@@ -4599,7 +4605,7 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
   const frame = document.createElement('iframe');
   frame.className = 'showreel-web-frame';
   frame.title = `${displayUrlLabel} live preview`;
-  frame.loading = (isHtmlOnly || expanded) ? 'eager' : 'lazy';
+  frame.loading = expanded ? 'eager' : 'lazy';
   frame.referrerPolicy = 'no-referrer';
 
   const viewportEl = expanded ? document.createElement('div') : null;
@@ -4773,7 +4779,44 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
     if (!currentSrc || currentSrc === 'about:blank') return;
     loading.hidden = true;
   });
-  frame.src = (expanded || isHtmlOnly) ? liveHref : 'about:blank';
+  if (expanded) {
+    frame.src = liveHref;
+  } else if (isHtmlOnly) {
+    frame.src = 'about:blank';
+    frame.dataset.queuedSrc = liveHref;
+    if ('IntersectionObserver' in window) {
+      requestAnimationFrame(() => {
+        if (!web.isConnected) return;
+        const scrollRoot = web.closest('.showreel-dialog') || null;
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!web.isConnected) { io.disconnect(); return; }
+            if (entry.isIntersecting) {
+              const nextSrc = frame.dataset.queuedSrc || frame.dataset.parkedWebSrc;
+              if (nextSrc && lightbox.hidden) {
+                delete frame.dataset.queuedSrc;
+                delete frame.dataset.parkedWebSrc;
+                frame.src = nextSrc;
+              }
+              if (!compactWeb) io.unobserve(web);
+            } else if (compactWeb) {
+              const cur = frame.getAttribute('src');
+              if (cur && cur !== 'about:blank') {
+                frame.dataset.parkedWebSrc = cur;
+                frame.src = 'about:blank';
+                loading.hidden = false;
+              }
+            }
+          });
+        }, { root: scrollRoot, rootMargin: '120px 0px', threshold: 0.01 });
+        io.observe(web);
+      });
+    } else {
+      frame.src = liveHref;
+    }
+  } else {
+    frame.src = 'about:blank';
+  }
 
   activateOverlay.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -7746,6 +7789,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
   /* ---------- glyph field ---------- */
   const ctx = cv.getContext('2d');
   if (!ctx) return;
+  const bgCv = hero.querySelector('.hero-bg-cv');
+  const bgCtx = bgCv ? bgCv.getContext('2d') : null;
   const imgs = { dark: host.querySelector('.hp-img-dark'), light: host.querySelector('.hp-img-light') };
   const active = () => (isLight() ? imgs.light : imgs.dark);
   const SRC = 'export const JayLampara: Profile = { role: ["IT Professional", "Creative Ops Manager", "Multimedia Specialist"], degree: "BSIT - Business Tech Management", stack: ["GoHighLevel", "AI Workflows", "CRM", "3D Motion", "WordPress", "Shopify"] }; export function Portfolio({ brand }: Props) { const systems = buildOps({ automation: true, scale: "remote" }); const story = directMotion({ vsl: true, cinematic: true }); return <Experience clarity={systems} momentum={story} partner={brand} />; }'.replace(/\s+/g, '');
@@ -7829,7 +7874,90 @@ if (!reducedMotion && !isEmbeddedFrame) {
     kick();
   };
 
-  const sweep = (to, ms) => { front = -2; frontTo = to; frontT = 0; frontMs = ms; kick(); };
+  let bgCols = 0, bgRows = 0, bgCw = 10, bgCh = 20, bgW = 0, bgH = 0, bgDpr = 1;
+  let bgHeat = new Float32Array(0), bgBase = new Float32Array(0), bgWant = new Uint8Array(0);
+  let bgFront = -3, bgFrontTo = 0, bgFrontT = 1, bgFrontMs = 900, bgRaf = 0, bgLast = 0;
+  let bgPx = -9999, bgPy = -9999, bgMoved = 0;
+
+  const bgSize = () => {
+    if (!bgCv || !bgCtx) return;
+    const r = hero.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    bgW = r.width; bgH = r.height;
+    bgDpr = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1;
+    bgCw = bgW < 520 ? 8 : 11;
+    bgCh = bgCw * 2;
+    bgCv.width = Math.round(bgW * bgDpr);
+    bgCv.height = Math.round(bgH * bgDpr);
+    bgCols = Math.ceil(bgW / bgCw);
+    bgRows = Math.ceil(bgH / bgCh);
+    const keep = bgBase.length ? bgBase[0] : 0;
+    bgHeat = new Float32Array(bgCols * bgRows);
+    bgBase = new Float32Array(bgRows).fill(keep);
+    bgWant = new Uint8Array(bgRows).fill(keep > 0.5 ? 1 : 0);
+    bgKick();
+  };
+
+  const drawBg = (t) => {
+    bgRaf = 0;
+    if (!bgCtx || dead || !bgCols) return;
+    const dt = Math.min(0.05, (t - (bgLast || t)) / 1000);
+    bgLast = t;
+    let busy = false;
+    if (bgFront > -3 && bgFrontT < 1) {
+      bgFrontT = Math.min(1, bgFrontT + (dt * 1000) / bgFrontMs);
+      bgFront = easeIO(bgFrontT) * (bgRows + 3) - 2;
+      for (let r = 0; r < bgRows; r++) if (r <= bgFront) bgWant[r] = bgFrontTo;
+      if (bgFrontT >= 1) bgFront = -3;
+      busy = true;
+    }
+    bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
+    bgCtx.clearRect(0, 0, bgW, bgH);
+    bgCtx.font = `600 ${Math.round(bgCw * 1.45)}px ${fam}`;
+    bgCtx.textBaseline = 'top';
+    const R = bgW < 520 ? 96 : 165, R2 = R * R;
+    const near = t - bgMoved < 2400 && bgPx > -999;
+    for (let r = 0; r < bgRows; r++) {
+      const b = bgBase[r] + (bgWant[r] - bgBase[r]) * Math.min(1, dt * 9);
+      bgBase[r] = Math.abs(bgWant[r] - b) < 0.004 ? bgWant[r] : b;
+      if (bgBase[r] !== bgWant[r]) busy = true;
+    }
+    for (let r = 0; r < bgRows; r++) {
+      const y = r * bgCh;
+      const onFront = bgFront > -2 && Math.abs(r - bgFront) < 1.6;
+      for (let q = 0; q < bgCols; q++) {
+        const i = r * bgCols + q;
+        let h = bgHeat[i];
+        if (near) {
+          const dx = q * bgCw + bgCw / 2 - bgPx, dy = y + bgCh / 2 - bgPy, d2 = dx * dx + dy * dy;
+          if (d2 < R2) { const f = Math.min(1, (1 - d2 / R2) * 1.45); if (f > h) h = f; }
+        }
+        h = Math.max(0, h - dt * 1.1);
+        bgHeat[i] = h;
+        const g = Math.max(h, bgBase[r] * 0.72);
+        if (g < 0.02) continue;
+        busy = busy || h > 0.02;
+        const light = isLight();
+        const maxAlpha = onFront ? (light ? 0.36 : 0.28) : (light ? 0.24 : 0.17);
+        bgCtx.globalAlpha = Math.min(maxAlpha, g * maxAlpha);
+        bgCtx.fillStyle = (onFront || (i % 7 === 0)) ? `rgb(${rgb.a})` : `rgb(${rgb.i})`;
+        bgCtx.fillText(SRC[(i * 3) % SRC.length], q * bgCw, y + 2);
+      }
+    }
+    if (bgFront > -2 && bgFront < bgRows + 1) {
+      bgCtx.globalAlpha = 0.22;
+      bgCtx.fillStyle = `rgb(${rgb.a})`;
+      bgCtx.fillRect(0, (bgFront + 1) * bgCh, bgW, 1);
+    }
+    bgCtx.globalAlpha = 1;
+    if ((busy || near) && vis) bgRaf = requestAnimationFrame(drawBg);
+  };
+  function bgKick() { if (bgCtx && !bgRaf && !dead && vis) { bgLast = 0; bgRaf = requestAnimationFrame(drawBg); } }
+
+  const sweep = (to, ms) => {
+    front = -2; frontTo = to; frontT = 0; frontMs = ms; kick();
+    bgFront = -2; bgFrontTo = to; bgFrontT = 0; bgFrontMs = ms; bgKick();
+  };
 
   const draw = (t) => {
     raf = 0;
@@ -7879,14 +8007,16 @@ if (!reducedMotion && !isEmbeddedFrame) {
           busy = busy || h > 0.02;
           any = true;
           if (pass === 0) {
-            ctx.globalAlpha = Math.min(0.84, g * 0.84);
+            const bgAlpha = light ? 0.94 : 0.84;
+            ctx.globalAlpha = Math.min(bgAlpha, g * bgAlpha);
             ctx.fillStyle = `rgb(${rgb.g})`;
             ctx.fillRect(q * cw, y, cw, ch);
           } else {
-            const tone = light ? 1 - (lum[i] || 0) : (lum[i] || 0);
+            const tone = light ? 1 - (lum[i] || 0) * 0.85 : (lum[i] || 0);
             const l = clamp01((tone - 0.1) * 1.5);
-            const strong = onFront || l > 0.66;
-            ctx.globalAlpha = Math.min(1, g * (onFront ? 1 : 0.1 + 0.9 * l));
+            const strong = onFront || l > (light ? 0.45 : 0.66);
+            const minGlyph = light ? 0.38 : 0.1;
+            ctx.globalAlpha = Math.min(1, g * (onFront ? 1 : minGlyph + (1 - minGlyph) * l));
             ctx.fillStyle = strong ? `rgb(${rgb.i})` : `rgb(${rgb.a})`;
             ctx.fillText(SRC[i % SRC.length], q * cw, y + 2);
           }
@@ -7914,31 +8044,45 @@ if (!reducedMotion && !isEmbeddedFrame) {
 
   const move = (e) => {
     if (e.pointerType === 'touch') return;
+    const now = performance.now();
     const r = stageEl.getBoundingClientRect();
     px = e.clientX - r.left; py = e.clientY - r.top;
-    moved = performance.now();
+    moved = now;
     kick();
+    const hr = hero.getBoundingClientRect();
+    bgPx = e.clientX - hr.left; bgPy = e.clientY - hr.top;
+    bgMoved = now;
+    bgKick();
   };
-  const leave = () => { px = py = -9999; };
+  const leave = () => { px = py = -9999; bgPx = bgPy = -9999; };
   const touch = (e) => {
     if (e.pointerType !== 'touch') return;
+    const now = performance.now();
     const r = stageEl.getBoundingClientRect();
     px = e.clientX - r.left; py = e.clientY - r.top;
-    moved = performance.now();
+    moved = now;
     kick();
+    const hr = hero.getBoundingClientRect();
+    bgPx = e.clientX - hr.left; bgPy = e.clientY - hr.top;
+    bgMoved = now;
+    bgKick();
     window.setTimeout(leave, 500);
   };
   hero.addEventListener('pointermove', move);
   hero.addEventListener('pointerleave', leave);
-  stageEl.addEventListener('pointerdown', touch);
+  hero.addEventListener('pointerdown', touch);
 
-  if ('ResizeObserver' in window) new ResizeObserver(size).observe(stageEl);
-  else window.addEventListener('resize', size);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(size).observe(stageEl);
+    new ResizeObserver(bgSize).observe(hero);
+  } else {
+    window.addEventListener('resize', () => { size(); bgSize(); });
+  }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis) kick(); }, { threshold: 0.05 }).observe(stageEl);
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis) { kick(); bgKick(); } }, { threshold: 0.05 }).observe(hero);
   }
   [imgs.dark, imgs.light].forEach((img) => { if (img && !ready(img)) img.addEventListener('load', () => { sample(); kick(); }); });
-  new MutationObserver(() => { readColors(); sample(); kick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => { readColors(); sample(); kick(); bgKick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* View source / View render */
   let source = false;
