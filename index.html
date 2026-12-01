@@ -1074,6 +1074,12 @@ html[data-theme="light"] .coverflow-stage .project:not(.is-active) .coverflow-di
   overflow: hidden;
   isolation: isolate;
 }
+.hero.is-touch-hover {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 .hero-bg-cv {
   position: absolute;
   inset: 0;
@@ -8042,35 +8048,83 @@ if (!reducedMotion && !isEmbeddedFrame) {
   };
   const kick = () => { if (!raf && !dead && vis) { last = 0; raf = requestAnimationFrame(draw); } };
 
-  const move = (e) => {
-    if (e.pointerType === 'touch') return;
+  const updateGlyphPointer = (clientX, clientY) => {
     const now = performance.now();
     const r = stageEl.getBoundingClientRect();
-    px = e.clientX - r.left; py = e.clientY - r.top;
+    px = clientX - r.left; py = clientY - r.top;
     moved = now;
     kick();
     const hr = hero.getBoundingClientRect();
-    bgPx = e.clientX - hr.left; bgPy = e.clientY - hr.top;
+    bgPx = clientX - hr.left; bgPy = clientY - hr.top;
     bgMoved = now;
     bgKick();
   };
+  const move = (e) => {
+    if (e.pointerType === 'touch') return;
+    updateGlyphPointer(e.clientX, e.clientY);
+  };
   const leave = () => { px = py = -9999; bgPx = bgPy = -9999; };
-  const touch = (e) => {
-    if (e.pointerType !== 'touch') return;
-    const now = performance.now();
-    const r = stageEl.getBoundingClientRect();
-    px = e.clientX - r.left; py = e.clientY - r.top;
-    moved = now;
-    kick();
-    const hr = hero.getBoundingClientRect();
-    bgPx = e.clientX - hr.left; bgPy = e.clientY - hr.top;
-    bgMoved = now;
-    bgKick();
-    window.setTimeout(leave, 500);
+  let touchLeaveTimer = 0;
+  let longPressTimer = 0;
+  let touchHoverActive = false;
+  let touchStartX = 0, touchStartY = 0, touchLastX = 0, touchLastY = 0;
+
+  const endTouchHover = () => {
+    window.clearTimeout(longPressTimer);
+    longPressTimer = 0;
+    if (touchHoverActive) {
+      touchHoverActive = false;
+      hero.classList.remove('is-touch-hover');
+      window.clearTimeout(touchLeaveTimer);
+      touchLeaveTimer = window.setTimeout(leave, 350);
+    }
+  };
+
+  hero.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { endTouchHover(); return; }
+    if (e.target.closest && e.target.closest('a,button,[role="button"],input,select,textarea')) return;
+    const t = e.touches[0];
+    touchStartX = touchLastX = t.clientX;
+    touchStartY = touchLastY = t.clientY;
+    window.clearTimeout(touchLeaveTimer);
+    window.clearTimeout(longPressTimer);
+    longPressTimer = window.setTimeout(() => {
+      longPressTimer = 0;
+      touchHoverActive = true;
+      hero.classList.add('is-touch-hover');
+      updateGlyphPointer(touchLastX, touchLastY);
+    }, 260);
+  }, { passive: true });
+
+  hero.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
+    const t = e.touches[0];
+    touchLastX = t.clientX;
+    touchLastY = t.clientY;
+    if (touchHoverActive) {
+      if (e.cancelable) e.preventDefault();
+      updateGlyphPointer(t.clientX, t.clientY);
+    } else if (longPressTimer && Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 10) {
+      window.clearTimeout(longPressTimer);
+      longPressTimer = 0;
+    }
+  }, { passive: false });
+
+  hero.addEventListener('touchend', endTouchHover, { passive: true });
+  hero.addEventListener('touchcancel', endTouchHover, { passive: true });
+  hero.addEventListener('contextmenu', (e) => {
+    if (touchHoverActive) e.preventDefault();
+  });
+
+  const touchTap = (e) => {
+    if (e.pointerType !== 'touch' || touchHoverActive) return;
+    updateGlyphPointer(e.clientX, e.clientY);
+    window.clearTimeout(touchLeaveTimer);
+    touchLeaveTimer = window.setTimeout(leave, 500);
   };
   hero.addEventListener('pointermove', move);
   hero.addEventListener('pointerleave', leave);
-  hero.addEventListener('pointerdown', touch);
+  hero.addEventListener('pointerdown', touchTap);
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(size).observe(stageEl);
