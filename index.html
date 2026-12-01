@@ -7505,17 +7505,46 @@ if (!reducedMotion && !isEmbeddedFrame) {
 
     stage.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      stage.setPointerCapture(e.pointerId);
+      const isTouch = e.pointerType !== 'mouse';
+      if (!isTouch) stage.setPointerCapture(e.pointerId);
       const hit = cards.findIndex((c) => c.card.contains(e.target));
-      drag = { x: e.clientX, y: e.clientY, t: performance.now(), v: 0, id: e.pointerId, far: 0, hit };
+      drag = {
+        x: e.clientX,
+        y: e.clientY,
+        startX: e.clientX,
+        startY: e.clientY,
+        t: performance.now(),
+        v: 0,
+        id: e.pointerId,
+        far: 0,
+        hit,
+        isTouch,
+        axis: isTouch ? null : 'both'
+      };
       lastInput = performance.now();
     });
 
     stage.addEventListener('pointermove', (e) => {
       if (!drag || drag.id !== e.pointerId) return;
       const now = performance.now();
-      drag.far += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
-      const delta = unitsPer(e.clientX - drag.x, e.clientY - drag.y);
+      if (drag.isTouch && drag.axis === null) {
+        const totalDx = e.clientX - drag.startX;
+        const totalDy = e.clientY - drag.startY;
+        if (Math.hypot(totalDx, totalDy) < 8) return;
+        if (Math.abs(totalDx) > Math.abs(totalDy) * 1.15) {
+          drag.axis = 'x';
+          try { stage.setPointerCapture(e.pointerId); } catch (err) { /* pointer released */ }
+        } else {
+          drag = null;
+          return;
+        }
+      }
+      const stepDx = e.clientX - drag.x;
+      const stepDy = drag.isTouch ? 0 : (e.clientY - drag.y);
+      drag.far += Math.abs(stepDx) + Math.abs(stepDy);
+      const delta = drag.isTouch
+        ? -stepDx / (getSpiralParams().r * ANGLE_STEP)
+        : unitsPer(stepDx, stepDy);
       target += delta;
       drag.v = drag.v * 0.6 + (delta / Math.max(now - drag.t, 1)) * 0.4;
       drag.x = e.clientX;
