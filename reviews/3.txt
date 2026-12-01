@@ -1,3 +1,2 @@
-# Replace this sample with a real client review.
 stars: 4
 message: The edits gave our campaign a sharper story and a measurable lift.

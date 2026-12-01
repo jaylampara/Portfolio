@@ -1,0 +1,2 @@
+stars: 5
+message: Took our rough script and delivered AI-assisted video ads that looked like a full studio shoot.

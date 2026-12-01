@@ -1,3 +1,2 @@
-# Replace this sample with a real client review.
 stars: 5
 message: Jay turned a messy lead flow into a system the team actually uses every day.

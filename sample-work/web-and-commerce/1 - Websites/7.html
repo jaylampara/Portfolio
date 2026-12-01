@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEKTORIS — Engineered For What's Next</title>
+  <meta name="description" content="Vektoris engineers intelligent software, scalable platforms, AI-powered automation, and connected digital infrastructure.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='8' fill='%2309090B'/%3E%3Cpolygon points='12,14 23,14 35,44 29,52' fill='%23E4E4E7'/%3E%3Cpolygon points='29,52 35,44 38,37 32,45' fill='%2371717A'/%3E%3Cpolygon points='41,14 52,14 34,52 29,52 35,40' fill='%233B82F6'/%3E%3C/svg%3E">
+  <style>
+    /* ========================================================================
+       VEKTORIS — Standalone Self-Contained Edition
+       Art Direction: "THE ARCHITECTURE OF INTELLIGENCE"
+       ======================================================================== */
+    :root {
+      --obsidian: #09090B;
+      --cobalt: #3B82F6;
+      --cobalt-bright: #60A5FA;
+      --cobalt-subtle: rgba(59, 130, 246, 0.14);
+      --silver: #E4E4E7;
+      --silver-pure: #F4F4F5;
+      --muted: #71717A;
+      --muted-light: #A1A1AA;
+      --charcoal: #111318;
+      --charcoal-elevated: #161922;
+
+      --border-hairline: rgba(228, 228, 231, 0.085);
+      --border-medium: rgba(228, 228, 231, 0.16);
+      --border-strong: rgba(228, 228, 231, 0.28);
+      --grid-line: rgba(228, 228, 231, 0.032);
+
+      --font-display: 'Manrope', 'Satoshi', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-2xl: clamp(1.5rem, 2.4vw, 2.125rem);
+      --text-3xl: clamp(1.9rem, 3.6vw, 3.1rem);
+      --text-4xl: clamp(2.35rem, 5vw, 4.35rem);
+      --text-hero: clamp(2.65rem, 6.2vw, 5.6rem);
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --container-max: 1360px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --nav-height: 76px;
+      --radius-xs: 2px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #09090B;
+      color: var(--silver);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; padding: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    h1, h2, h3, h4, p, blockquote { margin: 0; }
+    svg, canvas { display: block; max-width: 100%; }
+
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+
+    /* Tactile Subtle Monochrome Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Page Transition Curtain */
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      background-color: var(--obsidian);
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-expo);
+    }
+    .page-curtain.is-active { opacity: 1; pointer-events: all; }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 999;
+      padding: 0.7rem 1.2rem;
+      background: var(--cobalt);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section-pad { padding-block: clamp(4.75rem, 10vw, 9rem); }
+    .section-border-top { border-top: 1px solid var(--border-hairline); }
+
+    .arch-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Architectural Registration Crosshair */
+    .reg-mark {
+      position: relative;
+    }
+    .reg-mark::after {
+      content: '+';
+      position: absolute;
+      top: -0.65rem;
+      right: -0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(228, 228, 231, 0.24);
+      pointer-events: none;
+    }
+
+    /* Typography */
+    .tech-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .tech-label::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background-color: var(--cobalt);
+      flex-shrink: 0;
+    }
+    .tech-label--plain::before { display: none; }
+
+    .tech-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--cobalt);
+    }
+
+    .display-h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--silver-pure);
+    }
+    .display-h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--silver-pure);
+    }
+    .display-h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--silver-pure);
+    }
+    .body-lead {
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      line-height: 1.65;
+      color: var(--muted-light);
+      max-width: 54ch;
+    }
+    .body-copy {
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--muted-light);
+    }
+
+    .reveal-mask { overflow: hidden; display: block; }
+    .reveal-line { display: block; will-change: transform, opacity; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* ========================================================================
+       NAVIGATION & MOBILE DRAWER
+       ======================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 300ms var(--ease-expo), border-color 300ms var(--ease-expo), backdrop-filter 300ms;
+    }
+    .site-header.is-scrolled {
+      background-color: rgba(9, 9, 11, 0.92);
+      border-bottom-color: var(--border-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.22em;
+      color: var(--silver-pure);
+    }
+    .brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-link {
+      position: relative;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted-light);
+      padding-block: 0.4rem;
+      transition: color 180ms ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0; width: 100%; height: 1px;
+      background-color: var(--cobalt);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 280ms var(--ease-expo);
+    }
+    .nav-link:hover, .nav-link.is-current { color: var(--silver-pure); }
+    .nav-link:hover::after, .nav-link.is-current::after { transform: scaleX(1); transform-origin: left center; }
+
+    .nav-item-dropdown { position: relative; }
+    .nav-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: -14px;
+      width: 276px;
+      background-color: var(--charcoal);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xs);
+      padding: 0.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 220ms var(--ease-expo), transform 220ms var(--ease-expo), visibility 220ms;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+    .nav-item-dropdown:hover .nav-dropdown-panel,
+    .nav-item-dropdown:focus-within .nav-dropdown-panel {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .nav-dropdown-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.68rem 0.82rem;
+      border-radius: var(--radius-xs);
+      transition: background-color 160ms ease;
+    }
+    .nav-dropdown-link:hover { background-color: rgba(228, 228, 231, 0.05); }
+    .nav-dropdown-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--silver-pure);
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-dropdown-cat {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xs);
+    }
+    .nav-toggle-bar { width: 18px; height: 1.5px; background: var(--silver-pure); transition: transform 260ms var(--ease-expo); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background-color: rgba(9, 9, 11, 0.98);
+      padding: calc(var(--nav-height) + 1.5rem) var(--gutter) 2.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; visibility: hidden; transform: translateY(-10px);
+      transition: opacity 280ms var(--ease-expo), transform 280ms var(--ease-expo), visibility 280ms;
+      overflow-y: auto;
+    }
+    .mobile-drawer.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mobile-nav-link {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding-block: 0.95rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-display);
+      font-size: 1.55rem; font-weight: 500;
+      color: var(--silver-pure);
+    }
+    .mobile-nav-sub {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem;
+      padding-block: 0.85rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .mobile-sub-link {
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted-light);
+      padding: 0.58rem 0.7rem; background: var(--charcoal); border: 1px solid var(--border-hairline);
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.55rem;
+      border-radius: var(--radius-xs);
+      transition: background-color 220ms var(--ease-expo), border-color 220ms var(--ease-expo), color 220ms var(--ease-expo), transform 220ms var(--ease-expo);
+      white-space: nowrap;
+    }
+    .btn--sm { padding: 0.65rem 1.12rem; font-size: 0.7rem; }
+    .btn--primary { background: var(--silver-pure); color: var(--obsidian); border: 1px solid var(--silver-pure); }
+    .btn--primary:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .btn--secondary { background: transparent; color: var(--silver-pure); border: 1px solid var(--border-medium); }
+    .btn--secondary:hover { border-color: var(--cobalt); background: var(--cobalt-subtle); }
+    .btn--cobalt { background: var(--cobalt); color: #fff; border: 1px solid var(--cobalt); }
+    .btn--cobalt:hover { background: #2563EB; border-color: #2563EB; }
+    .btn-arrow { display: inline-block; transition: transform 240ms var(--ease-expo); }
+    .btn:hover .btn-arrow { transform: translate(3px, -3px); }
+
+    /* Views (Multi-Route SPA inside Standalone HTML) */
+    .route-view { display: none; }
+    .route-view.is-active { display: block; }
+
+    /* ========================================================================
+       SECTION 01: CINEMATIC HERO
+       ======================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: calc(var(--nav-height) + 2rem);
+      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+      background-color: var(--obsidian);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(228,228,231,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(228,228,231,0.03) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(ellipse 75% 70% at 62% 45%, #000 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 45%, #000 10%, transparent 80%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-datum-line {
+      position: absolute;
+      top: 50%; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(59,130,246,0.18) 18%, rgba(59,130,246,0.9) 55%, rgba(59,130,246,0.12) 92%, transparent 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-canvas-wrap { position: absolute; inset: 0; left: 22%; z-index: 3; pointer-events: none; }
+    .hero-canvas-wrap canvas { width: 100% !important; height: 100% !important; }
+    .hero-content { position: relative; z-index: 10; max-width: 720px; }
+    .hero-kicker { margin-bottom: 1.5rem; }
+    .hero-headline { margin-bottom: 1.75rem; }
+    .hero-headline .accent-period { color: var(--cobalt); }
+    .hero-subcopy { margin-bottom: 2.25rem; max-width: 48ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+    .hero-footer-bar {
+      position: relative; z-index: 10;
+      margin-top: clamp(2.5rem, 6vh, 4.5rem);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    .hero-coords {
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); display: flex; gap: 1.5rem;
+    }
+    .scroll-indicator {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--muted-light);
+    }
+    .scroll-track { position: relative; width: 44px; height: 1px; background: var(--border-medium); overflow: hidden; }
+    .scroll-pulse {
+      position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: var(--cobalt); animation: scrollSlide 2.2s var(--ease-expo) infinite;
+    }
+    @keyframes scrollSlide { 0% { left: -60%; } 100% { left: 120%; } }
+
+    /* ========================================================================
+       SECTION 02: BRAND PHILOSOPHY
+       ======================================================================== */
+    .philosophy-header { max-width: 960px; margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+    .philosophy-pathway {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .pathway-line-track { position: absolute; top: -1px; left: 0; right: 0; height: 2px; pointer-events: none; z-index: 3; }
+    .pathway-line-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt-bright) 100%);
+      transform: scaleX(0); transform-origin: left center;
+    }
+    .pathway-step {
+      position: relative;
+      padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem);
+      border-right: 1px solid var(--border-hairline);
+    }
+    .pathway-step:last-child { border-right: none; }
+    .pathway-step::before {
+      content: ''; position: absolute; top: -4px; left: clamp(1.25rem, 2.5vw, 2rem);
+      width: 7px; height: 7px; background: var(--obsidian); border: 1.5px solid var(--muted);
+      transition: border-color 300ms, background-color 300ms; z-index: 4;
+    }
+    .pathway-step.is-active::before { border-color: var(--cobalt); background: var(--cobalt); }
+    .pathway-num { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--cobalt); margin-bottom: 1.15rem; display: block; }
+    .pathway-word { font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 2.05rem); font-weight: 600; letter-spacing: -0.03em; color: var(--silver-pure); margin-bottom: 0.8rem; }
+    .pathway-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+    .philosophy-statement { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: end; }
+    .philosophy-statement-text { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.35; letter-spacing: -0.02em; color: var(--silver); }
+
+    /* ========================================================================
+       SECTION 03: ECOSYSTEM WITH LIVE SVG CIRCUIT TRACES
+       ======================================================================== */
+    .ecosystem-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(2.75rem, 5vw, 4rem); }
+    .ecosystem-shell { display: grid; grid-template-columns: minmax(320px, 0.98fr) 1.32fr; gap: 1.5rem; align-items: stretch; }
+
+    .ecosystem-architecture {
+      position: relative;
+      background: var(--charcoal);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xs);
+      padding: 1.65rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+    }
+    .eco-hub-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--border-hairline);
+    }
+    .eco-central-node {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.48rem 0.88rem; background: var(--obsidian); border: 1px solid var(--cobalt);
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--silver-pure);
+    }
+    .eco-central-dot { width: 6px; height: 6px; background: var(--cobalt); }
+
+    /* Live SVG Circuit Bus */
+    .eco-circuit-svg { width: 100%; height: 28px; display: block; margin-block: -0.25rem 0.15rem; }
+    .eco-trace { stroke: rgba(228, 228, 231, 0.14); stroke-width: 1.2; fill: none; transition: stroke 260ms ease; }
+    .eco-trace.is-active {
+      stroke: var(--cobalt);
+      stroke-width: 1.8;
+      stroke-dasharray: 6 4;
+      animation: circuitFlow 1.2s linear infinite;
+    }
+    @keyframes circuitFlow { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+
+    .eco-modules-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .eco-module-card {
+      position: relative; text-align: left; width: 100%;
+      padding: 1.1rem 1.2rem 1.1rem 1.4rem;
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xs);
+      transition: border-color 260ms var(--ease-expo), background-color 260ms var(--ease-expo), transform 260ms var(--ease-expo);
+      cursor: pointer;
+    }
+    .eco-module-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: transparent; transition: background-color 260ms var(--ease-expo);
+    }
+    .eco-module-card:hover, .eco-module-card.is-active {
+      background: var(--charcoal-elevated);
+      border-color: rgba(59, 130, 246, 0.55);
+      transform: translateX(4px);
+    }
+    .eco-module-card:hover::before, .eco-module-card.is-active::before { background: var(--cobalt); }
+    .eco-module-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.3rem; }
+    .eco-module-cat { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .eco-module-card.is-active .eco-module-cat { color: var(--cobalt-bright); }
+    .eco-module-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; letter-spacing: -0.02em; color: var(--silver-pure); }
+    .eco-module-desc { font-size: 0.84rem; color: var(--muted-light); line-height: 1.5; margin-top: 0.38rem; display: none; }
+    .eco-module-card.is-active .eco-module-desc { display: block; }
+    .eco-module-link {
+      display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem;
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt-bright);
+    }
+
+    .ecosystem-stage {
+      background: var(--charcoal); border: 1px solid var(--border-hairline); border-radius: var(--radius-xs);
+      display: flex; flex-direction: column; overflow: hidden; min-height: 490px;
+    }
+    .stage-chrome {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.35rem; border-bottom: 1px solid var(--border-hairline); background: rgba(9,9,11,0.72);
+    }
+    .stage-chrome-left { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--silver); }
+    .stage-indicator { width: 7px; height: 7px; background: var(--cobalt); }
+    .stage-body { flex: 1; padding: 1.5rem; display: flex; flex-direction: column; }
+    .eco-preview-panel { display: none; flex-direction: column; height: 100%; gap: 1.2rem; animation: panelIn 340ms var(--ease-expo); }
+    .eco-preview-panel.is-active { display: flex; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ui-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .ui-metric-box { background: var(--obsidian); border: 1px solid var(--border-hairline); padding: 0.9rem 1rem; }
+    .ui-metric-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.4rem; }
+    .ui-metric-val { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--silver-pure); }
+    .ui-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: var(--obsidian); border: 1px solid var(--border-hairline); }
+    .ui-table th, .ui-table td { text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-hairline); }
+    .ui-table th { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); font-weight: 500; }
+    .ui-status-tag { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; color: var(--cobalt-bright); }
+    .ui-status-dot { width: 5px; height: 5px; background: var(--cobalt); }
+
+    .workflow-diagram { background: var(--obsidian); border: 1px solid var(--border-hairline); padding: 1.4rem 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; }
+    .wf-row { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr; align-items: center; }
+    .wf-node { background: var(--charcoal); border: 1px solid var(--border-medium); padding: 0.82rem; transition: border-color 260ms ease, background-color 260ms ease; }
+    .wf-node.is-highlight { border-color: var(--cobalt); background: rgba(59, 130, 246, 0.08); }
+    .wf-node-type { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; color: var(--cobalt-bright); margin-bottom: 0.25rem; }
+    .wf-node-title { font-size: 0.82rem; font-weight: 500; color: var(--silver-pure); }
+    .wf-connector { height: 1px; background: var(--cobalt); }
+
+    .ai-console { background: var(--obsidian); border: 1px solid var(--border-hairline); flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; gap: 1rem; }
+    .ai-query-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--charcoal); border: 1px solid var(--border-medium); font-size: 0.84rem; color: var(--silver-pure); }
+    .ai-response-box { background: rgba(17,19,24,0.7); border-left: 2px solid var(--cobalt); padding: 1rem 1.15rem; font-size: 0.84rem; color: var(--muted-light); line-height: 1.6; }
+    .ai-context-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .ai-chip { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; padding: 0.35rem 0.65rem; background: var(--charcoal); border: 1px solid var(--border-hairline); color: var(--muted-light); }
+
+    .sys-layers { display: flex; flex-direction: column; gap: 0.65rem; flex: 1; justify-content: center; }
+    .sys-layer { display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 1rem; padding: 0.92rem 1.1rem; background: var(--obsidian); border: 1px solid var(--border-hairline); }
+    .sys-layer.is-core { border-color: var(--cobalt); }
+    .sys-layer-id { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; color: var(--cobalt-bright); }
+    .sys-layer-name { font-size: 0.86rem; font-weight: 500; color: var(--silver-pure); }
+    .sys-layer-spec { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); }
+
+    /* ========================================================================
+       SECTION 04: COMPLEXITY TO CLARITY
+       ======================================================================== */
+    .clarity-wrapper { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .clarity-stages { margin-top: 2.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .clarity-stage-item {
+      display: grid; grid-template-columns: 36px 1fr; gap: 0.85rem;
+      padding: 0.88rem 1rem; border-left: 1px solid var(--border-hairline);
+      opacity: 0.45; cursor: pointer;
+      transition: opacity 300ms var(--ease-expo), border-color 300ms, background-color 300ms;
+    }
+    .clarity-stage-item.is-active { opacity: 1; border-left-color: var(--cobalt); background: rgba(17,19,24,0.75); }
+    .clarity-stage-title { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--silver-pure); }
+    .clarity-stage-copy { font-size: 0.84rem; color: var(--muted-light); margin-top: 0.2rem; }
+    .clarity-canvas-frame { position: relative; background: var(--charcoal); border: 1px solid var(--border-hairline); aspect-ratio: 4/3; overflow: hidden; }
+    .clarity-canvas-frame canvas { width: 100%; height: 100%; }
+    .clarity-hud {
+      position: absolute; bottom: 1rem; left: 1.25rem; right: 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--muted-light); pointer-events: none;
+    }
+    .clarity-progress-bar { width: 120px; height: 2px; background: var(--border-medium); overflow: hidden; }
+    .clarity-progress-fill { height: 100%; width: 0%; background: var(--cobalt); }
+
+    /* ========================================================================
+       SECTION 05: ENGINEERING STANDARD (ANIMATED MICRO-DIAGRAMS)
+       ======================================================================== */
+    .standard-header { max-width: 820px; margin-bottom: clamp(3rem, 6vw, 4.75rem); }
+    .standard-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--border-hairline); border-left: 1px solid var(--border-hairline); }
+    .standard-item {
+      padding: clamp(2rem, 4vw, 3.25rem);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+      background: var(--obsidian);
+      transition: background-color 280ms var(--ease-expo);
+    }
+    .standard-item:hover { background: var(--charcoal); }
+    .standard-diagram { width: 100%; height: 74px; display: flex; align-items: center; }
+    .standard-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 600; letter-spacing: -0.025em; color: var(--silver-pure); margin: 0.6rem 0; }
+
+    /* Micro-Diagram Animations */
+    .diag-draw { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.3s var(--ease-expo); }
+    .is-inview .diag-draw { stroke-dashoffset: 0; }
+    .diag-pulse-bar { transform-origin: bottom; animation: barBreath 2.6s ease-in-out infinite; }
+    .diag-pulse-bar:nth-child(even) { animation-delay: 0.55s; }
+    @keyframes barBreath { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+    /* ========================================================================
+       SECTION 06: SOLUTIONS (ASYMMETRIC + POINTER SPOTLIGHT)
+       ======================================================================== */
+    .solutions-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+    .solutions-asymmetric { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.15rem; }
+    .solution-panel {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 245px; padding: clamp(1.5rem, 3vw, 2.25rem);
+      background: var(--charcoal); border: 1px solid var(--border-hairline); border-radius: var(--radius-xs);
+      overflow: hidden;
+      transition: border-color 260ms var(--ease-expo), transform 300ms var(--ease-expo);
+    }
+    .solution-panel::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.11), transparent 65%);
+      transition: opacity 260ms ease;
+    }
+    .solution-panel:hover { border-color: rgba(59, 130, 246, 0.52); transform: translateY(-3px); }
+    .solution-panel:hover::before { opacity: 1; }
+    .solution-panel--wide { grid-column: span 7; }
+    .solution-panel--narrow { grid-column: span 5; }
+    .solution-panel--half { grid-column: span 6; }
+    .solution-panel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.25rem; position: relative; z-index: 2; }
+    .solution-panel > div:last-child { position: relative; z-index: 2; }
+    .solution-arrow { font-family: var(--font-mono); color: var(--muted); transition: transform 260ms var(--ease-expo), color 260ms ease; }
+    .solution-panel:hover .solution-arrow { color: var(--cobalt-bright); transform: translate(3px, -3px); }
+    .solution-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 600; letter-spacing: -0.025em; color: var(--silver-pure); margin-bottom: 0.6rem; }
+
+    /* ========================================================================
+       SECTION 07 & 08: ABOUT & FINAL CTA
+       ======================================================================== */
+    .about-home-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .about-mission-quote {
+      margin-top: 2rem; padding-left: 1.4rem; border-left: 2px solid var(--cobalt);
+      font-family: var(--font-display); font-size: clamp(1.12rem, 1.6vw, 1.42rem); line-height: 1.45; color: var(--silver);
+    }
+    .about-blueprint {
+      background: var(--charcoal); border: 1px solid var(--border-hairline);
+      padding: 2rem; aspect-ratio: 1/1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .final-cta-section { position: relative; padding-block: clamp(6rem, 12vw, 10.5rem); border-top: 1px solid var(--border-hairline); overflow: hidden; }
+    .final-cta-canvas { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.92; }
+    .final-cta-inner { position: relative; z-index: 5; max-width: 780px; }
+    .final-cta-inner .body-lead { margin-top: 1.4rem; margin-bottom: 2.3rem; }
+
+    /* ========================================================================
+       DEDICATED PRODUCT & SUPPORTING VIEW LAYOUTS
+       ======================================================================== */
+    .page-hero { padding-top: calc(var(--nav-height) + clamp(3.5rem, 8vw, 6.5rem)); padding-bottom: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--border-hairline); }
+    .page-hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+    .page-hero-visual { background: var(--charcoal); border: 1px solid var(--border-hairline); padding: 1.5rem; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 1.65rem; }
+    .breadcrumb-sep { color: var(--cobalt); }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--border-hairline); border-left: 1px solid var(--border-hairline); }
+    .cap-card { padding: clamp(1.65rem, 3.2vw, 2.5rem); border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); background: var(--obsidian); transition: background-color 240ms ease; }
+    .cap-card:hover { background: var(--charcoal); }
+    .cap-title { font-family: var(--font-display); font-size: 1.28rem; font-weight: 600; color: var(--silver-pure); margin: 0.7rem 0 0.55rem; }
+
+    .product-preview-frame { background: var(--charcoal); border: 1px solid var(--border-medium); overflow: hidden; }
+    .preview-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.3rem; background: var(--obsidian); border-bottom: 1px solid var(--border-hairline); }
+    .preview-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .preview-tab { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.85rem; border: 1px solid var(--border-hairline); color: var(--muted-light); }
+    .preview-tab:hover, .preview-tab.is-active { border-color: var(--cobalt); background: var(--cobalt-subtle); color: var(--silver-pure); }
+    .preview-content { padding: clamp(1.25rem, 3vw, 2rem); }
+
+    .arch-flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .arch-node { background: var(--obsidian); border: 1px solid var(--border-hairline); padding: 1.2rem; }
+    .arch-node.is-primary { border-color: var(--cobalt); }
+    .usecase-list { border-top: 1px solid var(--border-hairline); }
+    .usecase-row { display: grid; grid-template-columns: 80px 1fr 1.4fr; gap: 1.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--border-hairline); align-items: baseline; }
+    .usecase-name { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; color: var(--silver-pure); }
+
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; background: var(--charcoal); border: 1px solid var(--border-hairline); padding: clamp(1.75rem, 4vw, 2.5rem); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-light); }
+    .form-input, .form-select, .form-textarea { width: 100%; background: var(--obsidian); border: 1px solid var(--border-medium); padding: 0.85rem 1rem; color: var(--silver-pure); font-size: 0.92rem; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--cobalt); }
+    .form-textarea { min-height: 125px; resize: vertical; }
+    .form-feedback { display: none; padding: 1rem 1.2rem; border-left: 2px solid var(--cobalt); background: rgba(59,130,246,0.1); color: var(--silver-pure); font-size: 0.9rem; }
+    .form-feedback.is-visible { display: block; }
+
+    /* ========================================================================
+       FOOTER
+       ======================================================================== */
+    .site-footer { border-top: 1px solid var(--border-hairline); padding-top: clamp(4rem, 7vw, 5.5rem); padding-bottom: 2.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(120px, 1fr)); gap: 2.5rem 2rem; padding-bottom: 3.5rem; border-bottom: 1px solid var(--border-hairline); }
+    .footer-brand-desc { margin-top: 1.1rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); }
+    .footer-brand-note { margin-top: 0.8rem; font-size: 0.88rem; color: var(--muted); max-width: 30ch; }
+    .footer-col-title { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.1rem; }
+    .footer-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-link { font-size: 0.875rem; color: var(--muted-light); transition: color 160ms ease; }
+    .footer-link:hover { color: var(--silver-pure); }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      padding-top: 1.75rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted);
+    }
+    .footer-socials { display: flex; gap: 1.4rem; }
+    .footer-socials a:hover { color: var(--cobalt); }
+
+    /* ========================================================================
+       RESPONSIVE
+       ======================================================================== */
+    @media (max-width: 1080px) {
+      .hero-canvas-wrap { left: 8%; opacity: 0.72; }
+      .philosophy-pathway { grid-template-columns: repeat(2, 1fr); }
+      .pathway-step:nth-child(2) { border-right: none; }
+      .pathway-step:nth-child(1), .pathway-step:nth-child(2) { border-bottom: 1px solid var(--border-hairline); }
+      .ecosystem-shell, .clarity-wrapper, .about-home-grid, .page-hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .arch-flow-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .footer-brand-col { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .nav-links, .nav-cta-desktop { display: none; }
+      .nav-toggle { display: inline-flex; }
+    }
+    @media (max-width: 768px) {
+      .hero-canvas-wrap { left: 0; top: -8%; bottom: 24%; opacity: 0.56; }
+      .ecosystem-top, .philosophy-statement, .standard-grid, .cap-grid, .usecase-row, .arch-flow-grid, .ui-grid-3 { grid-template-columns: 1fr; }
+      .solution-panel--wide, .solution-panel--narrow, .solution-panel--half { grid-column: span 12; }
+      .wf-row { grid-template-columns: 1fr; gap: 0.5rem; }
+      .wf-connector { width: 1px; height: 18px; margin-inline: auto; }
+      .sys-layer { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+    @media (max-width: 560px) {
+      .philosophy-pathway, .form-row-2 { grid-template-columns: 1fr; }
+      .pathway-step { border-right: none; border-bottom: 1px solid var(--border-hairline); }
+      .pathway-step:last-child { border-bottom: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-footer-bar, .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .diag-draw { stroke-dashoffset: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-lockup" data-route="home" aria-label="VEKTORIS Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="10,12 22,12 35,44 29,54" fill="#E4E4E7"/>
+          <polygon points="29,54 35,44 38,37 32,47" fill="#71717A"/>
+          <polygon points="42,12 54,12 34,54 29,54 35,41" fill="#3B82F6"/>
+        </svg>
+        <span>VEKTORIS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-current" data-route="home">Home</a>
+        <div class="nav-item-dropdown">
+          <a href="#home" class="nav-link" data-route="home" data-scroll="ecosystem">Ecosystem</a>
+          <div class="nav-dropdown-panel" role="menu">
+            <a href="#nexus" class="nav-dropdown-link" data-route="nexus" role="menuitem"><span class="nav-dropdown-title">Vektoris Nexus <span>↗</span></span><span class="nav-dropdown-cat">Business Operations</span></a>
+            <a href="#automate" class="nav-dropdown-link" data-route="automate" role="menuitem"><span class="nav-dropdown-title">Vektoris Automate <span>↗</span></span><span class="nav-dropdown-cat">Workflow Automation</span></a>
+            <a href="#intelligence" class="nav-dropdown-link" data-route="intelligence" role="menuitem"><span class="nav-dropdown-title">Vektoris Intelligence <span>↗</span></span><span class="nav-dropdown-cat">Artificial Intelligence</span></a>
+            <a href="#systems" class="nav-dropdown-link" data-route="systems" role="menuitem"><span class="nav-dropdown-title">Vektoris Systems <span>↗</span></span><span class="nav-dropdown-cat">Software Engineering</span></a>
+          </div>
+        </div>
+        <a href="#solutions" class="nav-link" data-route="solutions">Solutions</a>
+        <a href="#services" class="nav-link" data-route="services">Services</a>
+        <a href="#about" class="nav-link" data-route="about">About</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn--secondary btn--sm nav-cta-desktop" data-route="contact" data-magnetic="0.18">
+          <span>LET'S TALK</span><span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-nav-toggle>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" aria-hidden="true" data-mobile-drawer>
+    <nav aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link" data-route="home">Home <span class="tech-index">01</span></a>
+      <a href="#home" class="mobile-nav-link" data-route="home" data-scroll="ecosystem">Ecosystem <span class="tech-index">02</span></a>
+      <div class="mobile-nav-sub">
+        <a href="#nexus" class="mobile-sub-link" data-route="nexus">Nexus ↗</a>
+        <a href="#automate" class="mobile-sub-link" data-route="automate">Automate ↗</a>
+        <a href="#intelligence" class="mobile-sub-link" data-route="intelligence">Intelligence ↗</a>
+        <a href="#systems" class="mobile-sub-link" data-route="systems">Systems ↗</a>
+      </div>
+      <a href="#solutions" class="mobile-nav-link" data-route="solutions">Solutions <span class="tech-index">03</span></a>
+      <a href="#services" class="mobile-nav-link" data-route="services">Services <span class="tech-index">04</span></a>
+      <a href="#about" class="mobile-nav-link" data-route="about">About <span class="tech-index">05</span></a>
+      <a href="#contact" class="mobile-nav-link" data-route="contact">Contact <span class="tech-index">06</span></a>
+    </nav>
+    <div style="margin-top:2rem;">
+      <a href="#contact" class="btn btn--primary" data-route="contact" style="width:100%;"><span>LET'S TALK</span><span class="btn-arrow">↗</span></a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         VIEW 01: HOMEPAGE
+         ====================================================================== -->
+    <div class="route-view is-active" data-view="home">
+      <!-- SECTION 01: CINEMATIC HERO -->
+      <section class="hero" aria-label="Hero">
+        <div class="hero-datum-line" aria-hidden="true"></div>
+        <div class="hero-canvas-wrap" id="hero-3d-stage" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero-content">
+            <p class="tech-label hero-kicker hero-fade">DIGITAL ENGINEERING / SYSTEMS / INTELLIGENCE</p>
+            <h1 class="display-h1 hero-headline">
+              <span class="reveal-mask"><span class="reveal-line hero-reveal-line">ENGINEERED FOR</span></span>
+              <span class="reveal-mask"><span class="reveal-line hero-reveal-line">WHAT'S NEXT<span class="accent-period">.</span></span></span>
+            </h1>
+            <p class="body-lead hero-subcopy hero-fade">
+              We build intelligent software, scalable systems, and AI-powered solutions that move businesses forward.
+            </p>
+            <div class="hero-ctas hero-fade">
+              <a href="#home" class="btn btn--primary" data-route="home" data-scroll="ecosystem" data-magnetic="0.22">
+                <span>EXPLORE OUR ECOSYSTEM</span><span class="btn-arrow">↗</span>
+              </a>
+              <a href="#contact" class="btn btn--secondary" data-route="contact" data-magnetic="0.22">
+                <span>LET'S TALK</span><span class="btn-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-footer-bar hero-fade">
+            <div class="hero-coords">
+              <span>THE ARCHITECTURE OF INTELLIGENCE</span>
+              <span>STANDALONE // 01–09</span>
+            </div>
+            <a href="#philosophy" class="scroll-indicator" data-route="home" data-scroll="philosophy">
+              <span>SCROLL</span>
+              <span class="scroll-track" aria-hidden="true"><span class="scroll-pulse"></span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: BRAND PHILOSOPHY -->
+      <section id="philosophy" class="section-pad section-border-top">
+        <div class="container">
+          <div class="philosophy-header" data-reveal>
+            <p class="tech-label" style="margin-bottom:1.25rem;">01 // BRAND PHILOSOPHY</p>
+            <h2 class="display-h2">COMPLEXITY SHOULD NEVER LIMIT PROGRESS.</h2>
+          </div>
+
+          <div class="philosophy-pathway">
+            <div class="pathway-line-track" aria-hidden="true"><div class="pathway-line-fill"></div></div>
+            <article class="pathway-step"><span class="pathway-num">01 —</span><h3 class="pathway-word">UNDERSTAND.</h3><p class="pathway-desc">Map operational bottlenecks, data flows, and organizational constraints before writing a single line of code.</p></article>
+            <article class="pathway-step"><span class="pathway-num">02 —</span><h3 class="pathway-word">CONNECT.</h3><p class="pathway-desc">Unify fragmented tools, databases, and teams into a single coherent digital foundation.</p></article>
+            <article class="pathway-step"><span class="pathway-num">03 —</span><h3 class="pathway-word">AUTOMATE.</h3><p class="pathway-desc">Eliminate repetitive manual handoffs through deterministic workflows and applied AI systems.</p></article>
+            <article class="pathway-step"><span class="pathway-num">04 —</span><h3 class="pathway-word">SCALE.</h3><p class="pathway-desc">Deploy modular software architecture built to adapt cleanly as operational demand expands.</p></article>
+          </div>
+
+          <div class="philosophy-statement" data-reveal>
+            <p class="tech-label tech-label--plain">SYSTEMIC CLARITY</p>
+            <p class="philosophy-statement-text">We transform complex business operations into intelligent, connected digital systems.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: THE VEKTORIS ECOSYSTEM -->
+      <section id="ecosystem" class="section-pad section-border-top">
+        <div class="container">
+          <div class="ecosystem-top" data-reveal>
+            <div>
+              <p class="tech-label" style="margin-bottom:1.25rem;">02 // THE VEKTORIS ECOSYSTEM</p>
+              <h2 class="display-h2">ONE ECOSYSTEM.<br>INFINITE POSSIBILITIES.</h2>
+            </div>
+            <p class="body-copy">Four interconnected software modules engineered to operate independently or as a unified digital backbone. Hover or tap each module to activate its live circuit and preview.</p>
+          </div>
+
+          <div class="ecosystem-shell">
+            <div class="ecosystem-architecture reg-mark">
+              <div class="eco-hub-bar">
+                <div class="eco-central-node"><span class="eco-central-dot" aria-hidden="true"></span><span>VEKTORIS CORE</span></div>
+                <span class="tech-index">04 MODULES</span>
+              </div>
+
+              <!-- Live Animated SVG Circuit Bus -->
+              <svg class="eco-circuit-svg" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+                <path class="eco-trace is-active" data-circuit="nexus" d="M 55 0 L 55 14 L 45 14 L 45 28"/>
+                <path class="eco-trace" data-circuit="automate" d="M 55 0 L 55 14 L 135 14 L 135 28"/>
+                <path class="eco-trace" data-circuit="intelligence" d="M 55 0 L 55 14 L 225 14 L 225 28"/>
+                <path class="eco-trace" data-circuit="systems" d="M 55 0 L 55 14 L 315 14 L 315 28"/>
+              </svg>
+
+              <div class="eco-modules-list" role="tablist">
+                <button type="button" class="eco-module-card is-active" data-eco-module="nexus" role="tab" aria-selected="true">
+                  <div class="eco-module-head"><span class="eco-module-cat">01 // BUSINESS OPERATIONS</span><span class="tech-index">↗</span></div>
+                  <div class="eco-module-name">VEKTORIS NEXUS</div>
+                  <p class="eco-module-desc">A centralized command center for managing business operations, workflows, teams, and performance.</p>
+                  <a href="#nexus" class="eco-module-link" data-route="nexus">OPEN NEXUS ↗</a>
+                </button>
+                <button type="button" class="eco-module-card" data-eco-module="automate" role="tab" aria-selected="false">
+                  <div class="eco-module-head"><span class="eco-module-cat">02 // WORKFLOW AUTOMATION</span><span class="tech-index">↗</span></div>
+                  <div class="eco-module-name">VEKTORIS AUTOMATE</div>
+                  <p class="eco-module-desc">Connect applications, eliminate repetitive processes, and automate the way work gets done.</p>
+                  <a href="#automate" class="eco-module-link" data-route="automate">OPEN AUTOMATE ↗</a>
+                </button>
+                <button type="button" class="eco-module-card" data-eco-module="intelligence" role="tab" aria-selected="false">
+                  <div class="eco-module-head"><span class="eco-module-cat">03 // ARTIFICIAL INTELLIGENCE</span><span class="tech-index">↗</span></div>
+                  <div class="eco-module-name">VEKTORIS INTELLIGENCE</div>
+                  <p class="eco-module-desc">Turn complex business information into meaningful insights through intelligent assistants and AI-powered analysis.</p>
+                  <a href="#intelligence" class="eco-module-link" data-route="intelligence">OPEN INTELLIGENCE ↗</a>
+                </button>
+                <button type="button" class="eco-module-card" data-eco-module="systems" role="tab" aria-selected="false">
+                  <div class="eco-module-head"><span class="eco-module-cat">04 // SOFTWARE ENGINEERING</span><span class="tech-index">↗</span></div>
+                  <div class="eco-module-name">VEKTORIS SYSTEMS</div>
+                  <p class="eco-module-desc">Purpose-built digital infrastructure, custom applications, integrations, and scalable software architecture.</p>
+                  <a href="#systems" class="eco-module-link" data-route="systems">OPEN SYSTEMS ↗</a>
+                </button>
+              </div>
+            </div>
+
+            <div class="ecosystem-stage" aria-live="polite">
+              <div class="stage-chrome">
+                <div class="stage-chrome-left"><span class="stage-indicator" aria-hidden="true"></span><span id="eco-stage-title">VEKTORIS NEXUS // OPERATIONS CORE</span></div>
+                <a id="eco-stage-link" href="#nexus" class="tech-index" data-route="nexus">VIEW PRODUCT ↗</a>
+              </div>
+              <div class="stage-body">
+                <div class="eco-preview-panel is-active" data-eco-panel="nexus">
+                  <div class="ui-grid-3">
+                    <div class="ui-metric-box"><div class="ui-metric-label">WORKSTREAMS</div><div class="ui-metric-val">OPERATIONS</div></div>
+                    <div class="ui-metric-box"><div class="ui-metric-label">SYSTEM STATE</div><div class="ui-metric-val" style="color:var(--cobalt-bright);">SYNCHRONIZED</div></div>
+                    <div class="ui-metric-box"><div class="ui-metric-label">GOVERNANCE</div><div class="ui-metric-val">ROLE-BASED</div></div>
+                  </div>
+                  <table class="ui-table">
+                    <thead><tr><th>WORKSPACE MODULE</th><th>OWNER</th><th>PIPELINE STATE</th></tr></thead>
+                    <tbody>
+                      <tr><td>Resource Allocation Ledger</td><td style="color:var(--muted-light);">Operations Core</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> ACTIVE</span></td></tr>
+                      <tr><td>Cross-Team Approvals</td><td style="color:var(--muted-light);">Governance</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> ROUTING</span></td></tr>
+                      <tr><td>Executive Telemetry View</td><td style="color:var(--muted-light);">Leadership</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> LIVE FEED</span></td></tr>
+                      <tr><td>Service Level Tracking</td><td style="color:var(--muted-light);">Delivery Ops</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> NOMINAL</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="eco-preview-panel" data-eco-panel="automate">
+                  <div class="workflow-diagram">
+                    <div class="wf-row">
+                      <div class="wf-node"><div class="wf-node-type">01 // TRIGGER</div><div class="wf-node-title">Inbound Event Webhook</div></div>
+                      <div class="wf-connector"></div>
+                      <div class="wf-node is-highlight"><div class="wf-node-type">02 // VALIDATE</div><div class="wf-node-title">Schema &amp; Policy Engine</div></div>
+                      <div class="wf-connector"></div>
+                      <div class="wf-node"><div class="wf-node-type">03 // EXECUTE</div><div class="wf-node-title">Sync Records &amp; Notify</div></div>
+                    </div>
+                    <div class="wf-row">
+                      <div class="wf-node"><div class="wf-node-type">BRANCH A</div><div class="wf-node-title">ERP Ledger Update</div></div>
+                      <div class="wf-connector"></div>
+                      <div class="wf-node"><div class="wf-node-type">BRANCH B</div><div class="wf-node-title">Audit Trail Archival</div></div>
+                      <div class="wf-connector"></div>
+                      <div class="wf-node is-highlight"><div class="wf-node-type">RECOVERY</div><div class="wf-node-title">Idempotent Retry Queue</div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eco-preview-panel" data-eco-panel="intelligence">
+                  <div class="ai-console">
+                    <div class="ai-query-bar"><span class="tech-index">QUERY &gt;</span><span>Summarize operational bottlenecks across intake workflows and identify manual approval steps.</span></div>
+                    <div class="ai-response-box">
+                      <p style="color:var(--silver-pure); margin-bottom:0.45rem; font-weight:500;">Structured Synthesis</p>
+                      <p>Three recurring manual handoffs were identified between intake validation and fulfillment assignment. Consolidating schema verification into an automated pre-check stage removes duplicate review cycles while preserving human sign-off for high-risk exceptions.</p>
+                    </div>
+                    <div class="ai-context-chips"><span class="ai-chip">SOURCE // OPS DOCS</span><span class="ai-chip">SCOPE // WORKFLOW LOGS</span><span class="ai-chip">MODE // GROUNDED</span></div>
+                  </div>
+                </div>
+
+                <div class="eco-preview-panel" data-eco-panel="systems">
+                  <div class="sys-layers">
+                    <div class="sys-layer"><span class="sys-layer-id">LAYER 04</span><span class="sys-layer-name">Client Applications &amp; Operator Consoles</span><span class="sys-layer-spec">WEB / API</span></div>
+                    <div class="sys-layer is-core"><span class="sys-layer-id">LAYER 03</span><span class="sys-layer-name">Domain Services &amp; Orchestration Gateway</span><span class="sys-layer-spec">MODULAR CORE</span></div>
+                    <div class="sys-layer"><span class="sys-layer-id">LAYER 02</span><span class="sys-layer-name">Integration Bus &amp; Event Streaming</span><span class="sys-layer-spec">ASYNC MESH</span></div>
+                    <div class="sys-layer"><span class="sys-layer-id">LAYER 01</span><span class="sys-layer-name">Resilient Data Persistence &amp; Observability</span><span class="sys-layer-spec">ENCRYPTED</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: FROM COMPLEXITY TO CLARITY -->
+      <section id="clarity" class="section-pad section-border-top">
+        <div class="container">
+          <div class="clarity-wrapper">
+            <div data-reveal>
+              <p class="tech-label" style="margin-bottom:1.25rem;">03 // FROM COMPLEXITY TO CLARITY</p>
+              <h2 class="display-h2">TRANSFORMING THE WAY BUSINESSES OPERATE.</h2>
+              <div class="clarity-stages">
+                <div class="clarity-stage-item is-active" tabindex="0"><span class="tech-index">01</span><div><div class="clarity-stage-title">Disconnected Signals</div><p class="clarity-stage-copy">Isolated spreadsheets, siloed applications, and unstructured handoffs slow every decision.</p></div></div>
+                <div class="clarity-stage-item" tabindex="0"><span class="tech-index">02</span><div><div class="clarity-stage-title">Structured Data Paths</div><p class="clarity-stage-copy">Information routes through defined contracts instead of ad-hoc manual transfers.</p></div></div>
+                <div class="clarity-stage-item" tabindex="0"><span class="tech-index">03</span><div><div class="clarity-stage-title">Aligned Nodes</div><p class="clarity-stage-copy">Operational modules synchronize into one observable, maintainable topology.</p></div></div>
+                <div class="clarity-stage-item" tabindex="0"><span class="tech-index">04</span><div><div class="clarity-stage-title">Unified Vektoris Network</div><p class="clarity-stage-copy">An engineered digital architecture that moves with precision at every scale.</p></div></div>
+              </div>
+            </div>
+
+            <div class="clarity-canvas-frame reg-mark">
+              <canvas id="clarity-canvas" aria-label="Scroll-driven transformation from chaotic disconnected nodes to a structured Vektoris network"></canvas>
+              <div class="clarity-hud">
+                <span id="clarity-hud-label">PHASE 01 // FRAGMENTED SIGNALS</span>
+                <div class="clarity-progress-bar"><div class="clarity-progress-fill" id="clarity-progress-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: THE ENGINEERING STANDARD -->
+      <section id="standard" class="section-pad section-border-top">
+        <div class="container">
+          <div class="standard-header" data-reveal>
+            <p class="tech-label" style="margin-bottom:1.25rem;">04 // THE ENGINEERING STANDARD</p>
+            <h2 class="display-h2">BUILT WITH PRECISION.<br>DESIGNED FOR SCALE.</h2>
+          </div>
+
+          <div class="standard-grid">
+            <article class="standard-item" data-reveal>
+              <div class="standard-diagram" aria-hidden="true">
+                <svg width="100%" height="64" viewBox="0 0 320 64" fill="none">
+                  <line x1="0" y1="54" x2="320" y2="54" stroke="rgba(228,228,231,0.12)" stroke-width="1"/>
+                  <polyline class="diag-draw" points="0,48 56,44 92,38 140,22 195,18 250,12 316,8" stroke="#3B82F6" stroke-width="1.6" fill="none"/>
+                  <circle cx="140" cy="22" r="3" fill="#E4E4E7"/><circle cx="250" cy="12" r="3" fill="#3B82F6"/><circle cx="316" cy="8" r="3.5" fill="#60A5FA"/>
+                </svg>
+              </div>
+              <div><span class="tech-index">01 — PERFORMANCE</span><h3 class="standard-title">PERFORMANCE</h3><p class="body-copy">Fast, responsive software experiences engineered for efficiency.</p></div>
+            </article>
+
+            <article class="standard-item" data-reveal data-reveal-delay="0.06">
+              <div class="standard-diagram" aria-hidden="true">
+                <svg width="100%" height="64" viewBox="0 0 320 64" fill="none">
+                  <rect class="diag-draw" x="4" y="20" width="44" height="24" stroke="rgba(228,228,231,0.3)" stroke-width="1"/>
+                  <rect class="diag-draw" x="64" y="14" width="60" height="36" stroke="rgba(228,228,231,0.48)" stroke-width="1"/>
+                  <rect class="diag-draw" x="140" y="6" width="84" height="52" stroke="#3B82F6" stroke-width="1.3"/>
+                  <line x1="48" y1="32" x2="64" y2="32" stroke="#3B82F6"/><line x1="124" y1="32" x2="140" y2="32" stroke="#3B82F6"/>
+                  <line x1="224" y1="32" x2="296" y2="32" stroke="rgba(59,130,246,0.45)" stroke-dasharray="4 4"/>
+                </svg>
+              </div>
+              <div><span class="tech-index">02 — SCALABILITY</span><h3 class="standard-title">SCALABILITY</h3><p class="body-copy">Modular digital architecture designed to evolve with your business.</p></div>
+            </article>
+
+            <article class="standard-item" data-reveal>
+              <div class="standard-diagram" aria-hidden="true">
+                <svg width="100%" height="64" viewBox="0 0 320 64" fill="none">
+                  <circle cx="32" cy="32" r="8" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <circle cx="156" cy="32" r="11" stroke="#3B82F6" stroke-width="1.5"/>
+                  <circle cx="280" cy="16" r="7" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <circle cx="280" cy="48" r="7" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <line class="diag-draw" x1="40" y1="32" x2="145" y2="32" stroke="rgba(228,228,231,0.35)"/>
+                  <line class="diag-draw" x1="167" y1="29" x2="273" y2="17" stroke="#3B82F6" stroke-width="1.2"/>
+                  <line class="diag-draw" x1="167" y1="35" x2="273" y2="47" stroke="#3B82F6" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <div><span class="tech-index">03 — INTEGRATION</span><h3 class="standard-title">INTEGRATION</h3><p class="body-copy">Connected systems that work together instead of operating in isolation.</p></div>
+            </article>
+
+            <article class="standard-item" data-reveal data-reveal-delay="0.06">
+              <div class="standard-diagram" aria-hidden="true">
+                <svg width="100%" height="64" viewBox="0 0 320 64" fill="none">
+                  <rect x="8" y="10" width="296" height="44" stroke="rgba(228,228,231,0.14)"/>
+                  <rect class="diag-pulse-bar" x="24" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="48" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="72" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="96" y="24" width="14" height="16" fill="#E4E4E7"/>
+                  <rect class="diag-pulse-bar" x="120" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="144" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="168" y="24" width="14" height="16" fill="#3B82F6"/>
+                  <rect class="diag-pulse-bar" x="192" y="24" width="14" height="16" fill="#E4E4E7"/>
+                </svg>
+              </div>
+              <div><span class="tech-index">04 — RELIABILITY</span><h3 class="standard-title">RELIABILITY</h3><p class="body-copy">Maintainable, secure, and dependable digital infrastructure.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: SOLUTIONS -->
+      <section class="section-pad section-border-top">
+        <div class="container">
+          <div class="solutions-header" data-reveal>
+            <div>
+              <p class="tech-label" style="margin-bottom:1.25rem;">05 // SOLUTIONS</p>
+              <h2 class="display-h2">TECHNOLOGY THAT WORKS<br>FOR YOUR BUSINESS.</h2>
+            </div>
+            <a href="#solutions" class="btn btn--secondary" data-route="solutions" data-magnetic="0.18"><span>ALL SOLUTIONS</span><span class="btn-arrow">↗</span></a>
+          </div>
+
+          <div class="solutions-asymmetric">
+            <a href="#nexus" class="solution-panel solution-panel--wide" data-route="nexus" data-spotlight data-reveal>
+              <div class="solution-panel-top"><span class="tech-index">01 // OPERATIONS</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">Business Operations.</h3><p class="body-copy">Centralized command systems for orchestrating teams, resources, approvals, and real-time operational clarity.</p></div>
+            </a>
+            <a href="#automate" class="solution-panel solution-panel--narrow" data-route="automate" data-spotlight data-reveal data-reveal-delay="0.05">
+              <div class="solution-panel-top"><span class="tech-index">02 // AUTOMATION</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">Intelligent Automation.</h3><p class="body-copy">Deterministic pipelines that eliminate repetitive manual tasks across core business systems.</p></div>
+            </a>
+            <a href="#intelligence" class="solution-panel solution-panel--narrow" data-route="intelligence" data-spotlight data-reveal>
+              <div class="solution-panel-top"><span class="tech-index">03 // APPLIED AI</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">AI-Powered Solutions.</h3><p class="body-copy">Context-aware assistants and analytical layers grounded in your organization's operational data.</p></div>
+            </a>
+            <a href="#services" class="solution-panel solution-panel--wide" data-route="services" data-spotlight data-reveal data-reveal-delay="0.05">
+              <div class="solution-panel-top"><span class="tech-index">04 // ENGINEERING</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">Custom Software Development.</h3><p class="body-copy">Purpose-built web platforms, internal tools, and domain-specific software designed around your exact workflows.</p></div>
+            </a>
+            <a href="#solutions" class="solution-panel solution-panel--half" data-route="solutions" data-spotlight data-reveal>
+              <div class="solution-panel-top"><span class="tech-index">05 // CONNECTIVITY</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">Enterprise Integrations.</h3><p class="body-copy">API gateways, event bridges, and clean data synchronization linking legacy and modern tools.</p></div>
+            </a>
+            <a href="#systems" class="solution-panel solution-panel--half" data-route="systems" data-spotlight data-reveal data-reveal-delay="0.05">
+              <div class="solution-panel-top"><span class="tech-index">06 // ARCHITECTURE</span><span class="solution-arrow">↗</span></div>
+              <div><h3 class="solution-title">Digital Infrastructure.</h3><p class="body-copy">Resilient cloud foundations, security boundaries, and scalable system architecture built for longevity.</p></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: ABOUT VEKTORIS -->
+      <section class="section-pad section-border-top">
+        <div class="container">
+          <div class="about-home-grid">
+            <div data-reveal>
+              <p class="tech-label" style="margin-bottom:1.25rem;">06 // ABOUT VEKTORIS</p>
+              <h2 class="display-h2">WE DON'T JUST BUILD SOFTWARE.<br>WE ENGINEER POSSIBILITIES.</h2>
+              <blockquote class="about-mission-quote">"To engineer intelligent digital systems that simplify complexity, empower businesses, and turn operational challenges into opportunities for growth."</blockquote>
+              <p class="body-copy" style="margin-top:1.65rem; max-width:54ch;">Vektoris is a forward-thinking engineering company focused on precision, practical innovation, and purposeful technology.</p>
+              <div style="margin-top:2rem;"><a href="#about" class="btn btn--secondary" data-route="about" data-magnetic="0.18"><span>ABOUT VEKTORIS</span><span class="btn-arrow">↗</span></a></div>
+            </div>
+            <div class="about-blueprint arch-grid-bg reg-mark" data-reveal data-reveal-delay="0.08" aria-hidden="true">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.14em; color:var(--muted);"><span>BLUEPRINT // VKT-ARCH</span><span style="color:var(--cobalt-bright);">PRECISION SPEC</span></div>
+              <svg viewBox="0 0 260 200" fill="none" style="width:100%; height:auto;">
+                <rect x="18" y="18" width="224" height="164" stroke="rgba(228,228,231,0.14)"/>
+                <line x1="18" y1="100" x2="242" y2="100" stroke="rgba(228,228,231,0.08)" stroke-dasharray="3 3"/>
+                <line x1="130" y1="18" x2="130" y2="182" stroke="rgba(228,228,231,0.08)" stroke-dasharray="3 3"/>
+                <polygon points="74,48 96,48 134,136 122,152" fill="#E4E4E7"/>
+                <polygon points="164,48 186,48 132,152 122,152 136,124" fill="#3B82F6"/>
+                <circle cx="74" cy="48" r="2.5" fill="#3B82F6"/><circle cx="186" cy="48" r="2.5" fill="#E4E4E7"/><circle cx="127" cy="152" r="3" fill="#60A5FA"/>
+              </svg>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.14em; color:var(--muted);"><span>MODULAR // CONNECTED</span><span>ENGINEERED FOR WHAT'S NEXT</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 08: FINAL CTA -->
+      <section class="final-cta-section" aria-label="Start a project">
+        <div class="final-cta-canvas" id="cta-3d-stage" aria-hidden="true"></div>
+        <div class="container">
+          <div class="final-cta-inner" data-reveal>
+            <p class="tech-label" style="margin-bottom:1.4rem;">07 // NEXT STAGE</p>
+            <h2 class="display-h2">YOUR NEXT STAGE STARTS WITH BETTER SYSTEMS.</h2>
+            <p class="body-lead">Let's engineer a digital solution that moves your business forward.</p>
+            <div class="hero-ctas">
+              <a href="#contact" class="btn btn--primary" data-route="contact" data-magnetic="0.22"><span>START A PROJECT</span><span class="btn-arrow">↗</span></a>
+              <a href="#home" class="btn btn--secondary" data-route="home" data-scroll="ecosystem" data-magnetic="0.22"><span>EXPLORE OUR ECOSYSTEM</span><span class="btn-arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 02: VEKTORIS NEXUS
+         ====================================================================== -->
+    <div class="route-view" data-view="nexus">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>ECOSYSTEM</span><span class="breadcrumb-sep">/</span><span>NEXUS</span></div>
+          <div class="page-hero-grid">
+            <div>
+              <p class="tech-label" style="margin-bottom:1.25rem;">PRODUCT 01 // BUSINESS OPERATIONS</p>
+              <h1 class="display-h1" style="margin-bottom:1.4rem;">VEKTORIS NEXUS<span style="color:var(--cobalt);">.</span></h1>
+              <p class="body-lead">A centralized command center for managing business operations, workflows, teams, and performance with architectural clarity.</p>
+              <div class="hero-ctas" style="margin-top:2rem;"><a href="#contact" class="btn btn--primary" data-route="contact"><span>DISCUSS NEXUS</span><span class="btn-arrow">↗</span></a></div>
+            </div>
+            <div class="page-hero-visual">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--muted);"><span>MODULE // VKT-NX-01</span><span style="color:var(--cobalt-bright);">COMMAND CORE</span></div>
+              <svg viewBox="0 0 280 110" fill="none" style="width:100%; height:auto; margin-block:1rem;"><rect x="8" y="10" width="80" height="90" stroke="rgba(228,228,231,0.2)"/><rect x="104" y="10" width="168" height="38" stroke="#3B82F6" stroke-width="1.2"/><rect x="104" y="60" width="78" height="40" stroke="rgba(228,228,231,0.2)"/><rect x="194" y="60" width="78" height="40" stroke="rgba(228,228,231,0.2)"/></svg>
+              <div style="font-family:var(--font-mono); font-size:0.66rem; color:var(--muted);">UNIFIED STATE // ROLE-BASED GOVERNANCE</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="product-preview-frame" data-tab-group>
+            <div class="preview-toolbar">
+              <span class="tech-label tech-label--plain">VEKTORIS NEXUS // LIVE VIEW</span>
+              <div class="preview-tabs">
+                <button type="button" class="preview-tab is-active" data-tab-target="ops">Operations Ledger</button>
+                <button type="button" class="preview-tab" data-tab-target="gov">Approvals &amp; Governance</button>
+              </div>
+            </div>
+            <div class="preview-content">
+              <div data-tab-panel="ops">
+                <table class="ui-table">
+                  <thead><tr><th>WORKSTREAM</th><th>DOMAIN</th><th>STATE</th></tr></thead>
+                  <tbody>
+                    <tr><td>Client Onboarding Pipeline</td><td style="color:var(--muted-light);">Operations</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> SYNCHRONIZED</span></td></tr>
+                    <tr><td>Quarterly Capacity Plan</td><td style="color:var(--muted-light);">Delivery</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> ACTIVE</span></td></tr>
+                    <tr><td>Vendor Compliance Review</td><td style="color:var(--muted-light);">Governance</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> IN REVIEW</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div data-tab-panel="gov" style="display:none;">
+                <table class="ui-table">
+                  <thead><tr><th>POLICY GATE</th><th>AUTHORITY</th><th>STATUS</th></tr></thead>
+                  <tbody>
+                    <tr><td>Production Deployment Sign-Off</td><td style="color:var(--muted-light);">Principal Engineer</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> ENFORCED</span></td></tr>
+                    <tr><td>Budget Threshold Approval</td><td style="color:var(--muted-light);">Finance Ops</td><td><span class="ui-status-tag"><span class="ui-status-dot"></span> ENFORCED</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 03: VEKTORIS AUTOMATE
+         ====================================================================== -->
+    <div class="route-view" data-view="automate">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>ECOSYSTEM</span><span class="breadcrumb-sep">/</span><span>AUTOMATE</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">PRODUCT 02 // WORKFLOW AUTOMATION</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">VEKTORIS AUTOMATE<span style="color:var(--cobalt);">.</span></h1>
+          <p class="body-lead">Connect applications, eliminate repetitive processes, and automate the way work gets done with deterministic execution pipelines.</p>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="product-preview-frame">
+            <div class="preview-toolbar">
+              <span id="automate-sim-log" class="tech-label tech-label--plain">STATUS // READY FOR EXECUTION</span>
+              <button type="button" class="btn btn--cobalt btn--sm" data-run-pipeline>RUN WORKFLOW SIMULATION ↗</button>
+            </div>
+            <div class="preview-content">
+              <div class="arch-flow-grid" style="margin-top:0;">
+                <div class="wf-node" data-sim-node><div class="wf-node-type">01 // TRIGGER</div><div class="wf-node-title">Inbound Event Webhook</div></div>
+                <div class="wf-node" data-sim-node><div class="wf-node-type">02 // VALIDATE</div><div class="wf-node-title">Schema &amp; Policy Gate</div></div>
+                <div class="wf-node" data-sim-node><div class="wf-node-type">03 // SYNCHRONIZE</div><div class="wf-node-title">Downstream Ledger Sync</div></div>
+                <div class="wf-node" data-sim-node><div class="wf-node-type">04 // ARCHIVE</div><div class="wf-node-title">Immutable Audit Log</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 04: VEKTORIS INTELLIGENCE
+         ====================================================================== -->
+    <div class="route-view" data-view="intelligence">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>ECOSYSTEM</span><span class="breadcrumb-sep">/</span><span>INTELLIGENCE</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">PRODUCT 03 // ARTIFICIAL INTELLIGENCE</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">VEKTORIS INTELLIGENCE<span style="color:var(--cobalt);">.</span></h1>
+          <p class="body-lead">Turn complex business information into meaningful insights through intelligent assistants and AI-powered analysis grounded in your data.</p>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="product-preview-frame">
+            <div class="preview-toolbar">
+              <span class="tech-label tech-label--plain">VEKTORIS INTELLIGENCE // INTERACTIVE SANDBOX</span>
+              <div class="preview-tabs">
+                <button type="button" class="preview-tab" data-ai-preset="Identify operational bottlenecks across intake workflows">Bottlenecks</button>
+                <button type="button" class="preview-tab" data-ai-preset="Evaluate architecture readiness for ERP integration">Architecture</button>
+                <button type="button" class="preview-tab" data-ai-preset="Review governance and access audit status">Governance</button>
+              </div>
+            </div>
+            <div class="preview-content">
+              <form id="intelligence-demo-form" style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+                <input id="intelligence-query-input" type="text" class="form-input" style="flex:1; min-width:240px;" value="Identify operational bottlenecks across intake workflows" aria-label="Operational query">
+                <button type="submit" class="btn btn--cobalt btn--sm">ANALYZE ↗</button>
+              </form>
+              <div id="intelligence-query-output" class="ai-response-box">
+                <p style="color:var(--silver-pure); font-weight:500; margin-bottom:0.45rem;">Grounded Synthesis</p>
+                <p>Select a preset topic or enter a query above to inspect how Vektoris Intelligence structures operational context into concise, actionable analysis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 05: VEKTORIS SYSTEMS
+         ====================================================================== -->
+    <div class="route-view" data-view="systems">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>ECOSYSTEM</span><span class="breadcrumb-sep">/</span><span>SYSTEMS</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">PRODUCT 04 // SOFTWARE ENGINEERING</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">VEKTORIS SYSTEMS<span style="color:var(--cobalt);">.</span></h1>
+          <p class="body-lead">Purpose-built digital infrastructure, custom applications, integrations, and scalable software architecture engineered for long-term clarity.</p>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="product-preview-frame" data-tab-group>
+            <div class="preview-toolbar">
+              <span class="tech-label tech-label--plain">VEKTORIS SYSTEMS // LAYERED TOPOLOGY</span>
+              <div class="preview-tabs">
+                <button type="button" class="preview-tab is-active" data-tab-target="app">Interface Layer</button>
+                <button type="button" class="preview-tab" data-tab-target="core">Domain Core</button>
+                <button type="button" class="preview-tab" data-tab-target="infra">Persistence &amp; Infra</button>
+              </div>
+            </div>
+            <div class="preview-content">
+              <div data-tab-panel="app"><div class="sys-layers"><div class="sys-layer is-core"><span class="sys-layer-id">WEB CLIENTS</span><span class="sys-layer-name">Responsive Operator Portals &amp; Customer Interfaces</span><span class="sys-layer-spec">ACCESSIBLE UI</span></div><div class="sys-layer"><span class="sys-layer-id">EDGE GATEWAY</span><span class="sys-layer-name">Authentication, Rate Limiting &amp; Schema Validation</span><span class="sys-layer-spec">ZERO TRUST</span></div></div></div>
+              <div data-tab-panel="core" style="display:none;"><div class="sys-layers"><div class="sys-layer is-core"><span class="sys-layer-id">DOMAIN SERVICES</span><span class="sys-layer-name">Modular Business Logic &amp; Typed API Contracts</span><span class="sys-layer-spec">DECOUPLED</span></div><div class="sys-layer"><span class="sys-layer-id">EVENT BUS</span><span class="sys-layer-name">Asynchronous Messaging &amp; Integration Bridges</span><span class="sys-layer-spec">IDEMPOTENT</span></div></div></div>
+              <div data-tab-panel="infra" style="display:none;"><div class="sys-layers"><div class="sys-layer is-core"><span class="sys-layer-id">DATA LAYER</span><span class="sys-layer-name">Relational Storage, Audit Ledgers &amp; Backups</span><span class="sys-layer-spec">ENCRYPTED</span></div><div class="sys-layer"><span class="sys-layer-id">OBSERVABILITY</span><span class="sys-layer-name">Structured Logging, Tracing &amp; Health Checks</span><span class="sys-layer-spec">REAL-TIME</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 06: SOLUTIONS
+         ====================================================================== -->
+    <div class="route-view" data-view="solutions">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>SOLUTIONS</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">APPLIED DOMAINS // SOLUTIONS</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">TECHNOLOGY THAT WORKS FOR YOUR BUSINESS<span style="color:var(--cobalt);">.</span></h1>
+          <p class="body-lead">Every Vektoris solution is structured around real operational constraints—unifying teams, automating repetitive work, and connecting core digital infrastructure.</p>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="usecase-list">
+            <article class="usecase-row"><span class="tech-index">01</span><div><h2 class="usecase-name">Business Operations</h2><a href="#nexus" class="eco-module-link" data-route="nexus">VEKTORIS NEXUS ↗</a></div><p class="body-copy">Centralized operations command layer coordinating workstreams, approvals, and accountability.</p></article>
+            <article class="usecase-row"><span class="tech-index">02</span><div><h2 class="usecase-name">Intelligent Automation</h2><a href="#automate" class="eco-module-link" data-route="automate">VEKTORIS AUTOMATE ↗</a></div><p class="body-copy">Automate multi-step operational pipelines across applications with deterministic routing.</p></article>
+            <article class="usecase-row"><span class="tech-index">03</span><div><h2 class="usecase-name">AI-Powered Solutions</h2><a href="#intelligence" class="eco-module-link" data-route="intelligence">VEKTORIS INTELLIGENCE ↗</a></div><p class="body-copy">Grounded internal assistants and analytical systems respecting strict access boundaries.</p></article>
+            <article class="usecase-row"><span class="tech-index">04</span><div><h2 class="usecase-name">Custom Software Development</h2><a href="#services" class="eco-module-link" data-route="services">ENGINEERING SERVICES ↗</a></div><p class="body-copy">Bespoke SaaS platforms, portals, and internal operational consoles built cleanly around your domain.</p></article>
+            <article class="usecase-row"><span class="tech-index">05</span><div><h2 class="usecase-name">Enterprise Integrations</h2><a href="#systems" class="eco-module-link" data-route="systems">VEKTORIS SYSTEMS ↗</a></div><p class="body-copy">Bridge legacy databases, ERPs, CRMs, and modern cloud services through clean API gateways.</p></article>
+            <article class="usecase-row"><span class="tech-index">06</span><div><h2 class="usecase-name">Digital Infrastructure</h2><a href="#systems" class="eco-module-link" data-route="systems">VEKTORIS SYSTEMS ↗</a></div><p class="body-copy">Modular cloud foundations, security boundaries, and observable architectures built for scale.</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 07: SERVICES
+         ====================================================================== -->
+    <div class="route-view" data-view="services">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>SERVICES</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">ENGINEERING PRACTICE // SERVICES</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">PRECISION SOFTWARE ENGINEERING<span style="color:var(--cobalt);">.</span></h1>
+          <p class="body-lead">From architecture design to production deployment, we partner with ambitious organizations to build software that endures.</p>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="cap-grid">
+            <article class="cap-card"><span class="tech-index">01 // PLATFORMS</span><h2 class="cap-title">Custom Software &amp; SaaS Engineering</h2><p class="body-copy">End-to-end product engineering for web applications, internal operational platforms, and multi-tenant SaaS systems.</p></article>
+            <article class="cap-card"><span class="tech-index">02 // APPLIED AI</span><h2 class="cap-title">AI Systems &amp; Intelligent Assistants</h2><p class="body-copy">Grounded retrieval pipelines, workflow copilots, and structured analysis integrated into private infrastructure.</p></article>
+            <article class="cap-card"><span class="tech-index">03 // AUTOMATION</span><h2 class="cap-title">Workflow &amp; Process Automation</h2><p class="body-copy">Observable, event-driven automation engines spanning your CRM, ERP, billing, and operational tooling.</p></article>
+            <article class="cap-card"><span class="tech-index">04 // ARCHITECTURE</span><h2 class="cap-title">Systems Architecture &amp; Integration</h2><p class="body-copy">Technical audits, API contract design, cloud modernization, and resilient integration layers.</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 08: ABOUT
+         ====================================================================== -->
+    <div class="route-view" data-view="about">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>ABOUT</span></div>
+          <p class="tech-label" style="margin-bottom:1.25rem;">ABOUT VEKTORIS // THE ARCHITECTURE OF INTELLIGENCE</p>
+          <h1 class="display-h1" style="margin-bottom:1.4rem;">WE DON'T JUST BUILD SOFTWARE. WE ENGINEER POSSIBILITIES<span style="color:var(--cobalt);">.</span></h1>
+          <blockquote class="about-mission-quote">"To engineer intelligent digital systems that simplify complexity, empower businesses, and turn operational challenges into opportunities for growth."</blockquote>
+        </div>
+      </section>
+      <section class="section-pad">
+        <div class="container">
+          <div class="cap-grid">
+            <article class="cap-card"><span class="tech-index">01</span><h3 class="cap-title">Architecture Before Code</h3><p class="body-copy">We map domain constraints and system interactions first so software stays coherent long after launch.</p></article>
+            <article class="cap-card"><span class="tech-index">02</span><h3 class="cap-title">Purposeful Simplicity</h3><p class="body-copy">We strip away decorative bloat and focus on interfaces and pipelines that teams can trust daily.</p></article>
+            <article class="cap-card"><span class="tech-index">03</span><h3 class="cap-title">Connected Ecosystems</h3><p class="body-copy">Software should work in concert—sharing clean contracts instead of creating new operational silos.</p></article>
+            <article class="cap-card"><span class="tech-index">04</span><h3 class="cap-title">Built For What's Next</h3><p class="body-copy">Modular foundations let businesses adopt new AI and automation capabilities without rebuilding from scratch.</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 09: CONTACT
+         ====================================================================== -->
+    <div class="route-view" data-view="contact">
+      <section class="page-hero arch-grid-bg">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" data-route="home">VEKTORIS</a><span class="breadcrumb-sep">/</span><span>CONTACT</span></div>
+          <div class="contact-grid">
+            <div>
+              <p class="tech-label" style="margin-bottom:1.25rem;">INITIATE CONVERSATION // PROJECT BRIEF</p>
+              <h1 class="display-h1" style="margin-bottom:1.4rem;">LET'S ENGINEER WHAT'S NEXT<span style="color:var(--cobalt);">.</span></h1>
+              <p class="body-lead" style="margin-bottom:2rem;">Share your operational challenge, product vision, or architecture scope. Every inquiry is reviewed directly by our engineering team.</p>
+              <p style="font-family:var(--font-mono); font-size:0.84rem; color:var(--silver-pure);">contact@vektoris.example</p>
+            </div>
+            <form id="vektoris-contact-form" class="contact-form">
+              <div class="form-row-2">
+                <div class="form-field"><label for="c-name" class="form-label">Full Name</label><input id="c-name" name="name" type="text" class="form-input" placeholder="Alex Mercer" required></div>
+                <div class="form-field"><label for="c-email" class="form-label">Work Email</label><input id="c-email" name="email" type="email" class="form-input" placeholder="alex@company.com" required></div>
+              </div>
+              <div class="form-field">
+                <label for="c-scope" class="form-label">Primary Focus</label>
+                <select id="c-scope" name="scope" class="form-select">
+                  <option value="Vektoris Nexus">Vektoris Nexus — Business Operations</option>
+                  <option value="Vektoris Automate">Vektoris Automate — Workflow Automation</option>
+                  <option value="Vektoris Intelligence">Vektoris Intelligence — Applied AI</option>
+                  <option value="Vektoris Systems">Vektoris Systems — Custom Software</option>
+                </select>
+              </div>
+              <div class="form-field"><label for="c-brief" class="form-label">Project Brief</label><textarea id="c-brief" name="brief" class="form-textarea" placeholder="Describe your current systems and target outcomes..." required></textarea></div>
+              <div id="contact-form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+              <div><button type="submit" class="btn btn--primary" data-magnetic="0.18"><span>SUBMIT PROJECT BRIEF</span><span class="btn-arrow">↗</span></button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-lockup" data-route="home">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="10,12 22,12 35,44 29,54" fill="#E4E4E7"/><polygon points="29,54 35,44 38,37 32,47" fill="#71717A"/><polygon points="42,12 54,12 34,54 29,54 35,41" fill="#3B82F6"/></svg>
+            <span>VEKTORIS</span>
+          </a>
+          <p class="footer-brand-desc">ENGINEERED FOR WHAT'S NEXT.</p>
+          <p class="footer-brand-note">Intelligent software, scalable platforms, AI-powered automation, and connected digital infrastructure.</p>
+        </div>
+        <div><h2 class="footer-col-title">Navigation</h2><ul class="footer-list"><li><a href="#home" class="footer-link" data-route="home">Home</a></li><li><a href="#solutions" class="footer-link" data-route="solutions">Solutions</a></li><li><a href="#services" class="footer-link" data-route="services">Services</a></li><li><a href="#about" class="footer-link" data-route="about">About</a></li><li><a href="#contact" class="footer-link" data-route="contact">Contact</a></li></ul></div>
+        <div><h2 class="footer-col-title">Products</h2><ul class="footer-list"><li><a href="#nexus" class="footer-link" data-route="nexus">Vektoris Nexus</a></li><li><a href="#automate" class="footer-link" data-route="automate">Vektoris Automate</a></li><li><a href="#intelligence" class="footer-link" data-route="intelligence">Vektoris Intelligence</a></li><li><a href="#systems" class="footer-link" data-route="systems">Vektoris Systems</a></li></ul></div>
+        <div><h2 class="footer-col-title">Services</h2><ul class="footer-list"><li><a href="#services" class="footer-link" data-route="services">Custom Software</a></li><li><a href="#services" class="footer-link" data-route="services">AI Engineering</a></li><li><a href="#services" class="footer-link" data-route="services">Workflow Automation</a></li></ul></div>
+        <div><h2 class="footer-col-title">Contact</h2><ul class="footer-list"><li><a href="#contact" class="footer-link" data-route="contact">contact@vektoris.example</a></li><li><a href="#contact" class="footer-link" data-route="contact">Start a Project ↗</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VEKTORIS. ALL RIGHTS RESERVED.</span>
+        <span>MADE AND DESIGNED BY JAY LAMPARA</span>
+        <div class="footer-socials"><a href="#contact" data-route="contact">LINKEDIN</a><a href="#contact" data-route="contact">GITHUB</a><a href="#contact" data-route="contact">SOCIAL</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // 1. MULTI-ROUTE VIEW ENGINE (All 9 routes inside one standalone HTML)
+      const views = document.querySelectorAll('[data-view]');
+      const navLinks = document.querySelectorAll('.nav-link[data-route]');
+      const curtain = document.getElementById('page-curtain');
+      const validRoutes = ['home', 'nexus', 'automate', 'intelligence', 'systems', 'solutions', 'services', 'about', 'contact'];
+
+      function switchRoute(route, scrollTarget, skipCurtain) {
+        const targetRoute = validRoutes.includes(route) ? route : 'home';
+        const doSwitch = () => {
+          views.forEach((v) => v.classList.toggle('is-active', v.getAttribute('data-view') === targetRoute));
+          navLinks.forEach((l) => {
+            const r = l.getAttribute('data-route');
+            const isProduct = ['nexus', 'automate', 'intelligence', 'systems'].includes(targetRoute);
+            const active = r === targetRoute || (isProduct && l.getAttribute('data-scroll') === 'ecosystem');
+            l.classList.toggle('is-current', active);
+          });
+          if (window.location.hash !== '#' + targetRoute) {
+            history.replaceState(null, '', '#' + targetRoute);
+          }
+          if (scrollTarget) {
+            setTimeout(() => {
+              const el = document.getElementById(scrollTarget);
+              if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: reducedMotion ? 'auto' : 'smooth' });
+            }, 40);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+          window.dispatchEvent(new Event('resize'));
+        };
+
+        if (!reducedMotion && !skipCurtain && curtain) {
+          curtain.classList.add('is-active');
+          setTimeout(() => {
+            doSwitch();
+            curtain.classList.remove('is-active');
+          }, 170);
+        } else {
+          doSwitch();
+        }
+      }
+
+      document.querySelectorAll('[data-route]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const route = el.getAttribute('data-route');
+          const scrollTarget = el.getAttribute('data-scroll');
+          const currentActive = document.querySelector('.route-view.is-active')?.getAttribute('data-view');
+          switchRoute(route, scrollTarget, currentActive === route);
+        });
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (validRoutes.includes(initialHash) && initialHash !== 'home') {
+        switchRoute(initialHash, null, true);
+      }
+
+      // 2. NAVBAR SCROLL & MOBILE DRAWER
+      const header = document.querySelector('.site-header');
+      const onScrollHeader = () => header && header.classList.toggle('is-scrolled', window.scrollY > 28);
+      onScrollHeader();
+      window.addEventListener('scroll', onScrollHeader, { passive: true });
+
+      const navToggle = document.querySelector('[data-nav-toggle]');
+      const mobileDrawer = document.querySelector('[data-mobile-drawer]');
+      if (navToggle && mobileDrawer) {
+        const closeDrawer = () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        };
+        navToggle.addEventListener('click', () => {
+          const open = navToggle.getAttribute('aria-expanded') === 'true';
+          if (open) closeDrawer();
+          else {
+            navToggle.setAttribute('aria-expanded', 'true');
+            mobileDrawer.classList.add('is-open');
+            mobileDrawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+        mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+      }
+
+      // 3. MAGNETIC CTAs & POINTER SPOTLIGHT PANELS
+      if (!reducedMotion && isFinePointer) {
+        document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+          const s = parseFloat(btn.getAttribute('data-magnetic')) || 0.2;
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            btn.style.transform = `translate3d(${((e.clientX - r.left - r.width / 2) * s).toFixed(2)}px, ${((e.clientY - r.top - r.height / 2) * s).toFixed(2)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate3d(0,0,0)'; });
+        });
+
+        document.querySelectorAll('[data-spotlight]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          });
+        });
+      }
+
+      // 4. SCROLL-TRIGGERED REVEALS & MICRO-DIAGRAM DRAWS
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (revealEls.length) {
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => { el.classList.add('is-inview'); });
+        } else {
+          revealEls.forEach((el) => {
+            const d = parseFloat(el.getAttribute('data-reveal-delay')) || 0;
+            el.style.opacity = '0';
+            el.style.transform = 'translate3d(0, 22px, 0)';
+            el.style.transition = `opacity 720ms cubic-bezier(0.16,1,0.3,1) ${d}s, transform 720ms cubic-bezier(0.16,1,0.3,1) ${d}s`;
+          });
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translate3d(0,0,0)';
+                entry.target.classList.add('is-inview');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach((el) => io.observe(el));
+        }
+      }
+
+      // 5. REAL-TIME 3D ISOMETRIC RIBBON V RENDERER
+      function mount3DRibbon(container, opts) {
+        if (!container) return null;
+        const canvas = document.createElement('canvas');
+        container.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let w = container.clientWidth || window.innerWidth;
+        let h = container.clientHeight || window.innerHeight;
+
+        function resize() {
+          w = container.clientWidth || window.innerWidth;
+          h = container.clientHeight || window.innerHeight;
+          if (!w || !h) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        function makePrism(pts, zF, zB, colors) {
+          const faces = [
+            { verts: pts.map(([x, y]) => [x, y, zF]), color: colors.front, stroke: colors.stroke, isFront: true },
+            { verts: pts.slice().reverse().map(([x, y]) => [x, y, zB]), color: colors.back, stroke: colors.stroke, isFront: false },
+          ];
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length];
+            faces.push({ verts: [[a[0], a[1], zF], [b[0], b[1], zF], [b[0], b[1], zB], [a[0], a[1], zB]], color: colors.side, stroke: colors.stroke, isFront: false });
+          }
+          return faces;
+        }
+
+        // Official two-plane VEKTORIS logo: Left Silver Mist (#E4E4E7) + Right Cobalt Blue (#3B82F6)
+        const leftF = makePrism([[-1.63, 1.55], [-0.74, 1.55], [0.22, -0.81], [-0.22, -1.55]], 0.06, -0.24, { front: [228, 228, 231], back: [113, 113, 122], side: [164, 166, 174], stroke: 'rgba(244,244,245,0.28)' });
+        const rightF = makePrism([[0.74, 1.55], [1.63, 1.55], [0.15, -1.55], [-0.22, -1.55], [0.22, -0.59]], 0.24, -0.06, { front: [59, 130, 246], back: [29, 78, 216], side: [37, 99, 235], stroke: 'rgba(147,197,253,0.48)' });
+
+        let assembly = !opts.autoAssemble || reducedMotion ? 1 : 0;
+        let targetAssembly = assembly;
+        const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+        if (!reducedMotion && isFinePointer) {
+          window.addEventListener('pointermove', (e) => {
+            ptr.tx = (e.clientX / window.innerWidth) * 2 - 1;
+            ptr.ty = -(e.clientY / window.innerHeight) * 2 + 1;
+          }, { passive: true });
+        }
+
+        function rot(p, rx, ry) {
+          let [x, y, z] = p;
+          const cy = Math.cos(ry), sy = Math.sin(ry);
+          let nx = x * cy + z * sy, nz = -x * sy + z * cy;
+          x = nx; z = nz;
+          const cx = Math.cos(rx), sx = Math.sin(rx);
+          return [x, y * cx - z * sx, y * sx + z * cx];
+        }
+
+        let t = 0;
+        function render() {
+          if (!reducedMotion) {
+            requestAnimationFrame(render);
+            t += 0.016;
+            assembly += (targetAssembly - assembly) * 0.065;
+            ptr.x += (ptr.tx - ptr.x) * 0.05;
+            ptr.y += (ptr.ty - ptr.y) * 0.05;
+          }
+          if (!w || !h) return;
+          ctx.clearRect(0, 0, w, h);
+
+          const ease = 1 - Math.pow(1 - Math.min(1, Math.max(0, assembly)), 3);
+          const off = 1 - ease;
+          const sc = Math.min(w, h) * (opts.mode === 'cta' ? 0.17 : 0.148) * (opts.scale || 1);
+          const cx = w * (opts.mode === 'cta' ? 0.68 : 0.56);
+          const cy = h * 0.48 + Math.sin(t * 0.78) * 6 * ease;
+          const scrollOrbit = opts.mode === 'hero' ? Math.min(0.32, window.scrollY * 0.00045) : 0;
+          const ry = (opts.mode === 'cta' ? -0.24 : -0.28) + scrollOrbit + Math.sin(t * 0.42) * (opts.mode === 'cta' ? 0.24 : 0.1) + ptr.x * 0.28;
+          const rx = 0.14 + Math.cos(t * 0.34) * 0.05 - ptr.y * 0.18;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.strokeStyle = `rgba(228,228,231,${0.085 * ease})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, sc * 2.32, sc * 1.92, -0.26 + t * 0.03, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          const polys = [];
+          function push(faces, tx, ty, tz, rxO, ryO, isCobalt) {
+            faces.forEach((f) => {
+              const tr = f.verts.map((v) => {
+                const l = rot(v, rxO, ryO);
+                return rot([l[0] + tx, l[1] + ty, l[2] + tz], rx, ry);
+              });
+              const a = tr[0], b = tr[1], c = tr[2];
+              let nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]);
+              let ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+              let nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+              const len = Math.hypot(nx, ny, nz) || 1;
+              nx /= len; ny /= len; nz /= len;
+              const key = Math.max(0.42, nx * 0.35 + ny * 0.45 + Math.abs(nz) * 0.78);
+              const spec = f.isFront ? Math.max(0, (nx * 0.25 + ny * 0.55 + Math.abs(nz) * 0.8) - 0.72) * 0.45 : 0;
+              const avgZ = tr.reduce((acc, p) => acc + p[2], 0) / tr.length;
+              const proj = tr.map(([x, y, z]) => {
+                const p = 7.2 / (7.2 - z);
+                return [cx + x * sc * p, cy - y * sc * p];
+              });
+              polys.push({
+                avgZ, proj, stroke: f.stroke,
+                fill: `rgb(${Math.min(255, Math.round(f.color[0] * key + (isCobalt ? 35 : 28) * spec))},${Math.min(255, Math.round(f.color[1] * key + (isCobalt ? 55 : 28) * spec))},${Math.min(255, Math.round(f.color[2] * key + (isCobalt ? 70 : 32) * spec))})`,
+              });
+            });
+          }
+
+          push(leftF, -2.1 * off, 1.05 * off, -1.1 * off, 0.38 * off, -0.72 * off, false);
+          push(rightF, 2.1 * off, -1.0 * off, 1.1 * off, -0.35 * off, 0.72 * off, true);
+
+          polys.sort((a, b) => a.avgZ - b.avgZ);
+          polys.forEach((poly) => {
+            ctx.beginPath();
+            ctx.moveTo(poly.proj[0][0], poly.proj[0][1]);
+            for (let i = 1; i < poly.proj.length; i++) ctx.lineTo(poly.proj[i][0], poly.proj[i][1]);
+            ctx.closePath();
+            ctx.fillStyle = poly.fill;
+            ctx.fill();
+            ctx.strokeStyle = poly.stroke;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          });
+        }
+        render();
+        return { runAssembly: () => { targetAssembly = 1; } };
+      }
+
+      const hero3D = mount3DRibbon(document.getElementById('hero-3d-stage'), { mode: 'hero', scale: window.innerWidth < 768 ? 0.78 : 1.05, autoAssemble: true });
+      mount3DRibbon(document.getElementById('cta-3d-stage'), { mode: 'cta', scale: window.innerWidth < 768 ? 0.9 : 1.3, autoAssemble: false });
+
+      // 6. HERO INTRO CHOREOGRAPHY
+      const datum = document.querySelector('.hero-datum-line');
+      const heroLines = document.querySelectorAll('.hero-reveal-line');
+      const heroFades = document.querySelectorAll('.hero-fade');
+      if (!reducedMotion) {
+        if (datum) datum.style.transition = 'transform 750ms cubic-bezier(0.65,0,0.35,1), opacity 800ms ease';
+        heroLines.forEach((l, i) => {
+          l.style.transform = 'translate3d(0, 108%, 0)';
+          l.style.opacity = '0';
+          l.style.transition = `transform 920ms cubic-bezier(0.16,1,0.3,1) ${480 + i * 95}ms, opacity 620ms ease ${480 + i * 95}ms`;
+        });
+        heroFades.forEach((el, i) => {
+          el.style.transform = 'translate3d(0, 18px, 0)';
+          el.style.opacity = '0';
+          el.style.transition = `transform 740ms cubic-bezier(0.16,1,0.3,1) ${780 + i * 75}ms, opacity 740ms ease ${780 + i * 75}ms`;
+        });
+        requestAnimationFrame(() => {
+          setTimeout(() => { if (datum) datum.style.transform = 'scaleX(1)'; }, 60);
+          setTimeout(() => { if (hero3D) hero3D.runAssembly(); }, 180);
+          setTimeout(() => { if (datum) datum.style.opacity = '0.24'; }, 760);
+          heroLines.forEach((l) => { l.style.transform = 'translate3d(0,0,0)'; l.style.opacity = '1'; });
+          heroFades.forEach((el) => { el.style.transform = 'translate3d(0,0,0)'; el.style.opacity = '1'; });
+        });
+      } else {
+        if (datum) { datum.style.transform = 'scaleX(1)'; datum.style.opacity = '0.24'; }
+        if (hero3D) hero3D.runAssembly();
+      }
+
+      // 7. PHILOSOPHY PATHWAY SCROLL PROGRESS
+      const pathwayEl = document.querySelector('.philosophy-pathway');
+      const pathwayTrack = document.querySelector('.pathway-line-fill');
+      const pathwaySteps = document.querySelectorAll('.pathway-step');
+      function updatePathway() {
+        if (!pathwayEl || !pathwayTrack) return;
+        if (reducedMotion) {
+          pathwayTrack.style.transform = 'scaleX(1)';
+          pathwaySteps.forEach((s) => s.classList.add('is-active'));
+          return;
+        }
+        const rect = pathwayEl.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.78 - rect.top) / (rect.height + window.innerHeight * 0.22)));
+        pathwayTrack.style.transform = `scaleX(${p.toFixed(4)})`;
+        pathwaySteps.forEach((s, idx) => s.classList.toggle('is-active', p >= idx / pathwaySteps.length - 0.04));
+      }
+      updatePathway();
+      window.addEventListener('scroll', updatePathway, { passive: true });
+
+      // 8. INTERACTIVE ECOSYSTEM HUB + LIVE SVG CIRCUIT TRACES
+      const ecoCards = document.querySelectorAll('[data-eco-module]');
+      const ecoPanels = document.querySelectorAll('[data-eco-panel]');
+      const ecoTraces = document.querySelectorAll('[data-circuit]');
+      const stageTitle = document.getElementById('eco-stage-title');
+      const stageLink = document.getElementById('eco-stage-link');
+      const ecoMeta = {
+        nexus: 'VEKTORIS NEXUS // OPERATIONS CORE',
+        automate: 'VEKTORIS AUTOMATE // WORKFLOW ENGINE',
+        intelligence: 'VEKTORIS INTELLIGENCE // DECISION LAYER',
+        systems: 'VEKTORIS SYSTEMS // INFRASTRUCTURE TOPOLOGY',
+      };
+
+      function activateEco(key) {
+        ecoCards.forEach((c) => { const m = c.getAttribute('data-eco-module') === key; c.classList.toggle('is-active', m); c.setAttribute('aria-selected', m ? 'true' : 'false'); });
+        ecoPanels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-eco-panel') === key));
+        ecoTraces.forEach((tr) => tr.classList.toggle('is-active', tr.getAttribute('data-circuit') === key));
+        if (stageTitle) stageTitle.textContent = ecoMeta[key] || '';
+        if (stageLink) { stageLink.setAttribute('href', '#' + key); stageLink.setAttribute('data-route', key); }
+      }
+      ecoCards.forEach((c) => {
+        const key = c.getAttribute('data-eco-module');
+        if (isFinePointer) c.addEventListener('mouseenter', () => activateEco(key));
+        c.addEventListener('focus', () => activateEco(key));
+        c.addEventListener('click', (e) => { if (!e.target.closest('a')) activateEco(key); });
+      });
+
+      // 9. COMPLEXITY TO CLARITY SCROLL CANVAS
+      const claritySec = document.getElementById('clarity');
+      const clarityCanvas = document.getElementById('clarity-canvas');
+      const clarityItems = document.querySelectorAll('.clarity-stage-item');
+      const clarityHud = document.getElementById('clarity-hud-label');
+      const clarityFill = document.getElementById('clarity-progress-fill');
+      if (clarityCanvas && claritySec) {
+        const ctx = clarityCanvas.getContext('2d');
+        const labels = ['PHASE 01 // FRAGMENTED SIGNALS', 'PHASE 02 // PATHWAY CONVERGENCE', 'PHASE 03 // NODE SYNCHRONIZATION', 'PHASE 04 // VEKTORIS ARCHITECTURE'];
+        let seed = 42;
+        const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+        const targets = [[0.2,0.2],[0.26,0.34],[0.32,0.48],[0.38,0.62],[0.44,0.76],[0.8,0.2],[0.74,0.34],[0.68,0.48],[0.62,0.62],[0.56,0.76],[0.5,0.84],[0.34,0.24],[0.5,0.24],[0.66,0.24],[0.41,0.4],[0.5,0.4],[0.59,0.4],[0.46,0.56],[0.54,0.56],[0.14,0.42],[0.18,0.64],[0.86,0.42],[0.82,0.64],[0.3,0.82],[0.7,0.82],[0.5,0.12]];
+        const nodes = targets.map((tc, i) => ({ cx: 0.08 + rand() * 0.84, cy: 0.1 + rand() * 0.8, tx: tc[0], ty: tc[1], amp: 0.012 + rand() * 0.016, ph: rand() * Math.PI * 2, core: i <= 10 || i === 15 }));
+        const sEdges = [[0,1],[1,2],[2,3],[3,4],[4,10],[5,6],[6,7],[7,8],[8,9],[9,10],[0,11],[11,12],[12,13],[13,5],[1,14],[14,15],[15,16],[16,6],[2,17],[17,18],[18,7],[12,15],[15,17],[15,18],[17,10],[18,10],[19,1],[20,3],[21,6],[22,8],[23,4],[24,9],[25,12]];
+        const cEdges = Array.from({ length: 22 }, () => [Math.floor(rand() * nodes.length), Math.floor(rand() * nodes.length)]);
+        let prog = reducedMotion ? 1 : 0, tProg = prog, time = 0;
+
+        function resizeClarity() {
+          const r = clarityCanvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          clarityCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+          clarityCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeClarity();
+        window.addEventListener('resize', resizeClarity, { passive: true });
+
+        function setStageUI(p) {
+          const idx = p < 0.25 ? 0 : p < 0.55 ? 1 : p < 0.82 ? 2 : 3;
+          clarityItems.forEach((it, i) => it.classList.toggle('is-active', i === idx));
+          if (clarityHud) clarityHud.textContent = labels[idx];
+          if (clarityFill) clarityFill.style.width = `${Math.round(p * 100)}%`;
+        }
+        clarityItems.forEach((it, idx) => it.addEventListener('click', () => { tProg = [0.05, 0.4, 0.72, 1.0][idx]; setStageUI(tProg); }));
+        if (!reducedMotion) {
+          window.addEventListener('scroll', () => {
+            const r = claritySec.getBoundingClientRect();
+            tProg = Math.min(1, Math.max(0, (window.innerHeight * 0.72 - r.top) / (r.height * 0.78)));
+            setStageUI(tProg);
+          }, { passive: true });
+        } else setStageUI(1);
+
+        function draw() {
+          if (!reducedMotion) { requestAnimationFrame(draw); time += 0.015; prog += (tProg - prog) * 0.08; }
+          const w = clarityCanvas.parentElement.clientWidth, h = clarityCanvas.parentElement.clientHeight;
+          if (!w || !h) return;
+          ctx.clearRect(0, 0, w, h);
+          const ease = prog < 0.5 ? 4 * prog * prog * prog : 1 - Math.pow(-2 * prog + 2, 3) / 2;
+          const pos = nodes.map((n) => ({
+            x: (n.cx * (1 - ease) + n.tx * ease + Math.sin(time + n.ph) * n.amp * (1 - ease)) * w,
+            y: (n.cy * (1 - ease) + n.ty * ease + Math.cos(time * 0.8 + n.ph) * n.amp * (1 - ease)) * h,
+            core: n.core,
+          }));
+          if (ease < 0.85) {
+            ctx.strokeStyle = `rgba(113,113,122,${(1 - ease) * 0.35})`; ctx.lineWidth = 1;
+            cEdges.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(pos[a].x, pos[a].y); ctx.lineTo(pos[b].x, pos[b].y); ctx.stroke(); });
+          }
+          if (ease > 0.15) {
+            const a = Math.min(1, (ease - 0.15) / 0.75);
+            sEdges.forEach(([i, j], idx) => {
+              const arm = idx < 10;
+              ctx.strokeStyle = arm ? `rgba(59,130,246,${0.22 + a * 0.65})` : `rgba(228,228,231,${a * 0.22})`;
+              ctx.lineWidth = arm ? 1.5 : 1;
+              ctx.beginPath(); ctx.moveTo(pos[i].x, pos[i].y); ctx.lineTo(pos[j].x, pos[j].y); ctx.stroke();
+              if (arm && a > 0.5 && !reducedMotion) {
+                const tp = (time * 0.45 + idx * 0.17) % 1;
+                ctx.fillStyle = '#60A5FA';
+                ctx.beginPath(); ctx.arc(pos[i].x + (pos[j].x - pos[i].x) * tp, pos[i].y + (pos[j].y - pos[i].y) * tp, 2.2, 0, Math.PI * 2); ctx.fill();
+              }
+            });
+          }
+          pos.forEach((p) => { ctx.fillStyle = p.core && ease > 0.45 ? '#3B82F6' : '#E4E4E7'; ctx.beginPath(); ctx.arc(p.x, p.y, p.core ? 2.5 + ease * 1.4 : 2, 0, Math.PI * 2); ctx.fill(); });
+        }
+        draw();
+      }
+
+      // 10. PRODUCT INTERACTIVE DEMOS & CONTACT FORM
+      document.querySelectorAll('[data-tab-group]').forEach((g) => {
+        const tabs = g.querySelectorAll('[data-tab-target]');
+        const panels = g.querySelectorAll('[data-tab-panel]');
+        tabs.forEach((tab) => tab.addEventListener('click', () => {
+          const tgt = tab.getAttribute('data-tab-target');
+          tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+          panels.forEach((p) => { p.style.display = p.getAttribute('data-tab-panel') === tgt ? 'block' : 'none'; });
+        }));
+      });
+
+      const simBtn = document.querySelector('[data-run-pipeline]');
+      if (simBtn) {
+        const simNodes = document.querySelectorAll('[data-sim-node]');
+        const simLog = document.getElementById('automate-sim-log');
+        let busy = false;
+        simBtn.addEventListener('click', () => {
+          if (busy) return;
+          busy = true;
+          simNodes.forEach((n) => n.classList.remove('is-highlight'));
+          const msgs = ['STEP 01 // WEBHOOK AUTHENTICATED', 'STEP 02 // SCHEMA VALIDATED', 'STEP 03 // DOWNSTREAM LEDGER SYNCED', 'STEP 04 // IMMUTABLE AUDIT COMMITTED'];
+          simNodes.forEach((n, idx) => setTimeout(() => {
+            n.classList.add('is-highlight');
+            if (simLog) simLog.textContent = msgs[idx];
+            if (idx === simNodes.length - 1) busy = false;
+          }, (idx + 1) * 440));
+        });
+      }
+
+      const aiForm = document.getElementById('intelligence-demo-form');
+      if (aiForm) {
+        const inp = document.getElementById('intelligence-query-input');
+        const out = document.getElementById('intelligence-query-output');
+        const runAI = (q) => {
+          const l = q.toLowerCase();
+          let msg = 'Operational synthesis ready: workflow logs and schema contracts analyzed with role-scoped retrieval.';
+          if (l.includes('bottleneck')) msg = 'Bottleneck Analysis: Manual handoffs between intake triage and assignment account for the primary queue delay. Pre-check automation removes duplicate reviews.';
+          else if (l.includes('architect')) msg = 'Architecture Readiness: Domain services are decoupled behind an event gateway, enabling asynchronous ERP synchronization without blocking primary operations.';
+          else if (l.includes('govern')) msg = 'Governance Summary: Role-based access boundaries are enforced at the workspace layer with immutable audit logs across every approval transition.';
+          if (out) out.innerHTML = '<p style="color:var(--silver-pure); font-weight:500; margin-bottom:0.45rem;">Grounded Synthesis</p><p>' + msg + '</p>';
+        };
+        aiForm.addEventListener('submit', (e) => { e.preventDefault(); if (inp && inp.value.trim()) runAI(inp.value.trim()); });
+        document.querySelectorAll('[data-ai-preset]').forEach((b) => b.addEventListener('click', () => { const q = b.getAttribute('data-ai-preset'); if (inp) inp.value = q; runAI(q); }));
+      }
+
+      const contactForm = document.getElementById('vektoris-contact-form');
+      if (contactForm) {
+        const fb = document.getElementById('contact-form-feedback');
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (contactForm.querySelector('[name="name"]')?.value || '').trim();
+          const scope = contactForm.querySelector('[name="scope"]')?.value || 'Vektoris Systems';
+          if (fb) {
+            fb.textContent = `Thank you${name ? ', ' + name : ''}. Your brief for ${scope} has been recorded for engineering review.`;
+            fb.classList.add('is-visible');
+          }
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

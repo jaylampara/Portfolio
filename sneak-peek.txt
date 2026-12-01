@@ -1,0 +1,17 @@
+# Sneak Peek — 3D Spiral Gallery
+# List one file path per line (relative to index.html).
+# Supports images (.webp, .png, .jpg, .svg), videos (.mp4, .webm), and live HTML pages (.html).
+# Optional format: path | offsetY (-250 to 250) | Custom Label
+
+sample-work/web-and-commerce/1 - Websites/1.html
+sample-work/poster-and-identity-system/1 - Promotion/1.webp
+sample-work/video-and-motion/2 - Short form/1.mp4
+sample-work/poster-and-identity-system/2 - Thumbnail/1.webp
+sample-work/web-and-commerce/1 - Websites/2.html
+sample-work/poster-and-identity-system/4 - Logo/1.svg
+sample-work/video-and-motion/1 - Logo/1.mp4
+sample-work/poster-and-identity-system/3 - Product listing/1.webp
+sample-work/web-and-commerce/1 - Websites/3.html
+sample-work/poster-and-identity-system/1 - Promotion/4.webp
+sample-work/video-and-motion/6 - 3D/1.mp4
+sample-work/poster-and-identity-system/2 - Thumbnail/2.webp

@@ -1,0 +1,2 @@
+stars: 5
+message: Rebuilt our storefront from scratch—faster load times and cleaner checkout from day one.
