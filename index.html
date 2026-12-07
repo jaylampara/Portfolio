@@ -551,6 +551,129 @@ html[data-theme="light"] .showreel-ext { color: #10161a; background: #e2e6df; bo
 .showreel-web.is-lightbox .showreel-web-stage { display: flex; justify-content: center; align-items: stretch; background: #060a09; }
 .showreel-web-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0d10; transition: width .24s cubic-bezier(.22, 1, .36, 1); }
 .showreel-web-viewport.is-framed { border-inline: 1px solid rgba(218,250,242,.22); box-shadow: 0 12px 42px rgba(0,0,0,.55); }
+/* iPhone + Dynamic Island container scoped strictly to sample-work/mobile */
+.showreel-videos .showreel-item[data-shape]:has(.showreel-web.is-mobile-app) { min-height: 0; overflow: visible; }
+.showreel-videos .showreel-item[data-shape]:has(.showreel-web.is-mobile-app)::before,
+.showreel-videos .showreel-item[data-shape]:has(.showreel-web.is-mobile-app)::after { display: none; }
+.showreel-videos .showreel-item[data-shape]:has(.showreel-web.is-mobile-app).is-hovered { box-shadow: none; }
+.showreel-videos .showreel-item[data-shape]:has(.showreel-web.is-mobile-app).is-hovered .showreel-web-phone { box-shadow: 0 24px 54px rgba(0,0,0,.78), 0 0 22px -4px rgba(200,255,52,.35), 0 0 0 1px rgba(200,255,52,.45), inset 0 0 0 1px rgba(255,255,255,.16); }
+.showreel-web.is-mobile-app:not(.is-lightbox) { border: 0; background: transparent; overflow: visible; }
+.showreel-web.is-mobile-app:not(.is-lightbox) .showreel-web-bar { display: none; }
+.showreel-web.is-mobile-app:not(.is-lightbox) .showreel-web-stage { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 0; padding: 8px 6px; background: transparent; overflow: visible; }
+.showreel-web-phone,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  background: linear-gradient(145deg, #353a38 0%, #151817 45%, #2a2f2d 100%);
+  box-shadow: 0 22px 54px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.showreel-web-phone { height: 100%; max-height: 100%; width: auto; max-width: 100%; aspect-ratio: 390 / 844; margin: auto; padding: 3px; border-radius: 32px; transition: box-shadow .28s ease; }
+.showreel-web-phone::before,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 22%;
+  width: 2.5px;
+  height: 22px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #4b524f, #1d211f);
+  box-shadow: 0 32px 0 #2f3432, 0 60px 0 #2f3432;
+  pointer-events: none;
+}
+.showreel-web-phone::after,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 27%;
+  width: 2.5px;
+  height: 44px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b524f, #1d211f);
+  pointer-events: none;
+}
+.showreel-web-phone-screen,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed .showreel-web-viewport-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.showreel-iphone-canvas { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: #fff; }
+.showreel-web-phone-screen iframe.showreel-web-frame,
+.showreel-web-phone-screen video.showreel-web-video,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed .showreel-web-viewport-screen iframe.showreel-web-frame {
+  border-radius: 0 0 26px 26px;
+}
+.showreel-web-phone-screen::after,
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed .showreel-web-viewport-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.01) 32%, transparent 50%);
+}
+.showreel-iphone-top { position: relative; z-index: 5; flex-shrink: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; padding: 6px 11px 5px; background: #fff; color: #111; pointer-events: none; user-select: none; transition: background-color .28s ease, color .28s ease; }
+.showreel-iphone-time { font: 600 8px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; letter-spacing: -.01em; justify-self: start; padding-left: 2px; }
+.showreel-iphone-status { display: inline-flex; align-items: center; gap: 3px; justify-self: end; padding-right: 1px; }
+.showreel-iphone-status svg { display: block; height: 7px; width: auto; }
+.showreel-iphone-island { position: relative; width: 54px; height: 14px; border-radius: 999px; background: #000; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 1px 4px rgba(0,0,0,.22), inset 0 1px 1px rgba(255,255,255,.08); }
+.showreel-iphone-island::after { content: ''; position: absolute; right: 5px; top: 50%; width: 4px; height: 4px; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle at 35% 35%, #3d6999, #06090e 72%); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.showreel-iphone-bottom { position: absolute; bottom: 5px; left: 0; right: 0; z-index: 5; display: grid; place-items: center; background: transparent; pointer-events: none; }
+.showreel-iphone-home { width: 68px; height: 3px; border-radius: 999px; background: rgba(17,17,17,.36); box-shadow: 0 1px 2px rgba(255,255,255,.35); transition: background-color .28s ease; }
+.showreel-mobile-reload { position: absolute; top: -8px; right: -8px; z-index: 8; pointer-events: auto; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(200,255,52,.72); background: rgba(10,16,14,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--acid); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.55), 0 0 12px rgba(200,255,52,.22); opacity: 0; transform: scale(.86); transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1), background-color .18s ease, color .18s ease, border-color .18s ease; }
+.showreel-mobile-reload svg { width: 13px; height: 13px; display: block; }
+.showreel-mobile-reload:hover, .showreel-mobile-reload:focus-visible { background: var(--acid); color: #071008; border-color: var(--acid); opacity: 1; transform: scale(1.06); outline: 0; }
+.showreel-mobile-reload:active { transform: scale(.92); }
+.showreel-mobile-reload.is-reloading svg { animation: showreel-reload-spin .55s cubic-bezier(.22, 1, .36, 1); }
+.showreel-item:hover .showreel-mobile-reload,
+.showreel-item.is-hovered .showreel-mobile-reload,
+.showreel-item:focus-within .showreel-mobile-reload { opacity: 1; transform: scale(1); }
+@media (hover: none), (pointer: coarse) {
+  .showreel-mobile-reload { opacity: 1; transform: scale(1); }
+}
+.showreel-web.is-mobile-app.is-lightbox { width: min(calc(min(76vh, 690px) * 390 / 844), calc(100vw - 120px)); height: min(76vh, 690px); border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+@media (max-width: 640px) {
+  .showreel-web.is-mobile-app.is-lightbox { width: min(calc(min(74vh, 650px) * 390 / 844), calc(100vw - 32px)); height: min(74vh, 650px); }
+}
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-bar { display: none; }
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-stage { width: 100%; height: 100%; align-items: center; padding: 0; background: transparent; overflow: visible; }
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-viewport { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-viewport-screen { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: #fff; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed { width: 100% !important; height: 100%; max-height: 100%; padding: 4px; border-radius: 44px; border: 0; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-web-viewport.is-framed .showreel-web-viewport-screen { border-width: 6px; border-radius: 38px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-top { padding: 10px 20px 8px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-time { font-size: 13px; padding-left: 4px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-status { gap: 5px; padding-right: 2px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-status svg { height: 11px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-island { width: 96px; height: 24px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-island::after { right: 8px; width: 7px; height: 7px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-bottom { bottom: 7px; }
+.showreel-web.is-mobile-app.is-lightbox[data-device="mobile"] .showreel-iphone-home { width: 116px; height: 4px; }
+.showreel-mobile-dock { position: absolute; left: 50%; top: calc(100% + 16px); transform: translateX(-50%); z-index: 8; pointer-events: auto; display: inline-flex; align-items: center; padding: 4px; border-radius: 999px; background: rgba(12,18,16,.84); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); border: 1px solid rgba(150,255,218,.32); box-shadow: 0 14px 36px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.1); white-space: nowrap; }
+.showreel-mobile-dock-reload { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--acid); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+.showreel-mobile-dock-reload svg { width: 12px; height: 12px; display: block; flex-shrink: 0; }
+.showreel-mobile-dock-reload:hover, .showreel-mobile-dock-reload:focus-visible { background: var(--acid); color: #071008; outline: 0; }
+.showreel-mobile-dock-reload.is-reloading svg { animation: showreel-reload-spin .55s cubic-bezier(.22, 1, .36, 1); }
+.showreel-web.is-mobile-app.is-lightbox:not([data-device="mobile"]) .showreel-iphone-top,
+.showreel-web.is-mobile-app.is-lightbox:not([data-device="mobile"]) .showreel-iphone-bottom,
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-viewport:not(.is-framed) .showreel-iphone-top,
+.showreel-web.is-mobile-app.is-lightbox .showreel-web-viewport:not(.is-framed) .showreel-iphone-bottom { display: none; }
+html[data-theme="light"] .showreel-web.is-mobile-app:not(.is-lightbox) .showreel-web-stage,
+html[data-theme="light"] .showreel-web.is-mobile-app.is-lightbox,
+html[data-theme="light"] .showreel-web.is-mobile-app.is-lightbox .showreel-web-stage { background: transparent; border: 0; }
 .showreel-videos.is-gallery .showreel-item[data-shape] .showreel-web iframe.showreel-web-frame,
 .showreel-videos.auto-orient .showreel-item[data-shape] .showreel-web iframe.showreel-web-frame,
 .showreel-web iframe.showreel-web-frame {
@@ -2403,6 +2526,128 @@ html[data-theme="light"] .nav-channel:hover, html[data-theme="light"] .nav-chann
   pointer-events: none;
   background: #fff;
 }
+/* Web browser container & iPhone chassis inside Sneak Peek spiral */
+.sneak-peek-card.is-web-card {
+  display: flex;
+  flex-direction: column;
+  background: #0a100e;
+  border: 1px solid rgba(218, 250, 242, .2);
+}
+.sneak-peek-web-bar {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: #101815;
+  border-bottom: 1px solid rgba(218, 250, 242, .12);
+  pointer-events: none;
+}
+.sneak-peek-web-dots {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  flex-shrink: 0;
+}
+.sneak-peek-web-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+}
+.sneak-peek-web-dots i:first-child { background: #ff5f56; }
+.sneak-peek-web-dots i:nth-child(2) { background: #ffbd2e; }
+.sneak-peek-web-dots i:nth-child(3) { background: #27c93f; }
+.sneak-peek-web-url {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(218, 250, 242, .1);
+  color: #cde0d7;
+  font: 7.5px/1.2 var(--mono);
+  letter-spacing: .04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sneak-peek-web-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #0c1310;
+}
+.sneak-peek-card.is-mobile-app {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding: 3px;
+  border: 0;
+  border-radius: 26px !important;
+  background: linear-gradient(145deg, #353a38 0%, #151817 45%, #2a2f2d 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .68), 0 0 0 1px rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.sneak-peek-card.is-mobile-app.is-front {
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .74), 0 0 0 1.5px rgba(200, 255, 52, .55), inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+.sneak-peek-card.is-mobile-app::before {
+  content: '';
+  position: absolute;
+  left: -2.5px;
+  top: 22%;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #4b524f, #1d211f);
+  box-shadow: 0 24px 0 #2f3432, 0 44px 0 #2f3432;
+  pointer-events: none;
+}
+.sneak-peek-card.is-mobile-app::after {
+  content: '';
+  position: absolute;
+  right: -2.5px;
+  top: 27%;
+  width: 2px;
+  height: 32px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b524f, #1d211f);
+  pointer-events: none;
+}
+.sneak-peek-phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  border: 3.5px solid #000;
+  border-radius: 23px;
+  pointer-events: none;
+}
+.sneak-peek-phone-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .01) 32%, transparent 50%);
+}
+.sneak-peek-phone-screen .showreel-iphone-top { padding: 4px 8px 3px; gap: 3px; }
+.sneak-peek-phone-screen .showreel-iphone-time { font-size: 6.5px; padding-left: 1px; }
+.sneak-peek-phone-screen .showreel-iphone-island { width: 42px; height: 11px; }
+.sneak-peek-phone-screen .showreel-iphone-island::after { right: 4px; width: 3.5px; height: 3.5px; }
+.sneak-peek-phone-screen .showreel-iphone-status { gap: 2px; }
+.sneak-peek-phone-screen .showreel-iphone-status svg { height: 5.5px; }
+.sneak-peek-phone-screen .showreel-iphone-bottom { bottom: 4px; }
+.sneak-peek-phone-screen .showreel-iphone-home { width: 48px; height: 2.5px; }
 .sneak-peek-hud {
   position: absolute;
   bottom: clamp(20px, 3vh, 36px);
@@ -2440,6 +2685,23 @@ html[data-theme="light"] .sneak-peek-card {
   border-color: rgba(16, 23, 18, .18);
   box-shadow: 0 24px 60px rgba(20, 40, 30, .2);
 }
+html[data-theme="light"] .sneak-peek-card.is-web-card {
+  background: #f2f5f1;
+  border-color: rgba(10, 30, 20, .22);
+}
+html[data-theme="light"] .sneak-peek-web-bar {
+  background: #e3e8e1;
+  border-bottom-color: rgba(10, 30, 20, .14);
+}
+html[data-theme="light"] .sneak-peek-web-url {
+  background: rgba(255, 255, 255, .78);
+  border-color: rgba(10, 30, 20, .14);
+  color: #203028;
+}
+html[data-theme="light"] .sneak-peek-card.is-mobile-app {
+  background: linear-gradient(145deg, #353a38 0%, #151817 45%, #2a2f2d 100%);
+  border: 0;
+}
 html[data-theme="light"] .sneak-peek-card.is-front {
   border-color: var(--acid);
 }
@@ -2470,7 +2732,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#top">Home</a>
         <a href="#sneak-peek">Sneak peek</a>
-        <a href="#about">Profile</a>
+        <!-- <a href="#about">Profile</a> -->
         <a href="#services">Capabilities</a>
         <a href="#work">Selected work</a>
       </nav>
@@ -2504,7 +2766,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
         <a href="#top"><span aria-hidden="true">↑</span> Home</a>
         <a href="#sneak-peek"><span aria-hidden="true">00</span> Sneak peek</a>
-        <a href="#about"><span aria-hidden="true">01</span> Profile</a>
+        <!-- <a href="#about"><span aria-hidden="true">01</span> Profile</a> -->
         <a href="#services"><span aria-hidden="true">02</span> Capabilities</a>
         <a href="#work"><span aria-hidden="true">03</span> Selected work</a>
       </nav>
@@ -2581,6 +2843,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
         <div class="availability reveal" data-delay="300"><span class="availability-ring"></span><p>NOW BOOKING<br /><strong>Q4 PROJECTS</strong></p></div>
       </section>
 
+      <!-- Hidden for now: Profile section
       <section class="about section-wrap" id="about">
         <div class="section-label reveal"><span>01</span> PROFILE</div>
         <div class="about-grid">
@@ -2605,6 +2868,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
           </div>
         </div>
       </section>
+      -->
 
       <section class="services section-wrap" id="services">
         <div class="section-heading">
@@ -4520,21 +4784,26 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
 
   const liveHref = htmlFile || baseHref;
   const openHref = externalHref || (htmlFile ? resolveAbsoluteWebHref(htmlFile) : baseHref);
+  const isMobileApp = Boolean(
+    entry.isMobileApp ||
+    /(?:^|\/)sample-work\/mobile\//i.test(safeDecodeShowcase(htmlFile || externalHref || baseHref || ''))
+  );
 
   const compactWeb = window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
-  const virtualW = compactWeb && !expanded ? 1100 : 1440;
-  const virtualH = compactWeb && !expanded ? 1350 : 1800;
+  const virtualW = isMobileApp ? 390 : (compactWeb && !expanded ? 1100 : 1440);
+  const virtualH = isMobileApp ? 844 : (compactWeb && !expanded ? 1350 : 1800);
 
-  let activeDeviceMode = expanded ? detectLightboxDeviceMode() : null;
+  let activeDeviceMode = expanded ? (isMobileApp ? 'mobile' : detectLightboxDeviceMode()) : null;
   const deviceButtons = new Map();
 
   const web = document.createElement('div');
   web.className = 'showreel-web';
+  if (isMobileApp) web.classList.add('is-mobile-app');
   if (isHtmlOnly) web.classList.add('is-html-preview');
   if (previewVideo) web.classList.add('has-video');
   if (expanded) web.dataset.device = activeDeviceMode;
   web.dataset.href = liveHref;
-  web._webEntry = { ...entry, externalHref, htmlFile, previewVideo: entry.previewVideo || null, displayUrlLabel };
+  web._webEntry = { ...entry, isMobileApp, externalHref, htmlFile, previewVideo: entry.previewVideo || null, displayUrlLabel };
   web.style.setProperty('--web-vw', `${virtualW}px`);
   web.style.setProperty('--web-vh', `${virtualH}px`);
 
@@ -4613,10 +4882,56 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
   frame.loading = expanded ? 'eager' : 'lazy';
   frame.referrerPolicy = 'no-referrer';
 
+  const buildIphoneBezel = () => {
+    const top = document.createElement('div');
+    top.className = 'showreel-iphone-top';
+    top.setAttribute('aria-hidden', 'true');
+    top.innerHTML = ''
+      + '<span class="showreel-iphone-time">9:41</span>'
+      + '<span class="showreel-iphone-island"></span>'
+      + '<span class="showreel-iphone-status">'
+      + '<svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>'
+      + '<svg viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.2 3.8a9 9 0 0 1 12.6 0"/><path d="M3.7 6.5a5.5 5.5 0 0 1 7.6 0"/><circle cx="7.5" cy="9.4" r="1.1" fill="currentColor" stroke="none"/></svg>'
+      + '<svg viewBox="0 0 25 12" fill="none"><rect x=".75" y="1" width="20.5" height="10" rx="2.6" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.8" width="16.8" height="6.4" rx="1.4" fill="currentColor"/><path d="M23 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor"/></svg>'
+      + '</span>';
+    const bottom = document.createElement('div');
+    bottom.className = 'showreel-iphone-bottom';
+    bottom.setAttribute('aria-hidden', 'true');
+    bottom.innerHTML = '<span class="showreel-iphone-home"></span>';
+    return { top, bottom };
+  };
+
   const viewportEl = expanded ? document.createElement('div') : null;
   if (viewportEl) {
     viewportEl.className = 'showreel-web-viewport';
-    viewportEl.append(frame);
+    if (isMobileApp) {
+      const { top, bottom } = buildIphoneBezel();
+      const screenEl = document.createElement('div');
+      screenEl.className = 'showreel-web-viewport-screen';
+      const canvasEl = document.createElement('div');
+      canvasEl.className = 'showreel-iphone-canvas';
+      canvasEl.append(frame);
+      screenEl.append(top, canvasEl, bottom);
+      viewportEl.append(screenEl);
+    } else {
+      viewportEl.append(frame);
+    }
+  }
+
+  let phoneEl = null;
+  let phoneScreenEl = null;
+  let phoneCanvasEl = null;
+  if (!expanded && isMobileApp) {
+    const { top, bottom } = buildIphoneBezel();
+    phoneEl = document.createElement('div');
+    phoneEl.className = 'showreel-web-phone';
+    phoneScreenEl = document.createElement('div');
+    phoneScreenEl.className = 'showreel-web-phone-screen';
+    phoneCanvasEl = document.createElement('div');
+    phoneCanvasEl.className = 'showreel-iphone-canvas';
+    phoneCanvasEl.append(frame);
+    phoneScreenEl.append(top, phoneCanvasEl, bottom);
+    phoneEl.append(phoneScreenEl);
   }
 
   const activateOverlay = document.createElement('button');
@@ -4671,9 +4986,15 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
     videoEl.src = previewVideo;
   }
 
-  const primaryStageNode = viewportEl || frame;
-  if (videoEl) stage.append(primaryStageNode, videoEl, activateOverlay, loading);
-  else stage.append(primaryStageNode, activateOverlay, loading);
+  const primaryStageNode = viewportEl || phoneEl || frame;
+  if (videoEl && isMobileApp && !expanded && phoneCanvasEl) {
+    phoneCanvasEl.append(videoEl);
+    stage.append(primaryStageNode, activateOverlay, loading);
+  } else if (videoEl) {
+    stage.append(primaryStageNode, videoEl, activateOverlay, loading);
+  } else {
+    stage.append(primaryStageNode, activateOverlay, loading);
+  }
 
   reloadBtn.addEventListener('click', (event) => {
     event.preventDefault();
@@ -4697,10 +5018,51 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
     frame.src = 'about:blank';
     requestAnimationFrame(() => {
       frame.src = targetSrc;
+      if (typeof startEarlyIphoneSync === 'function') startEarlyIphoneSync();
     });
   });
 
+  if (isMobileApp && !expanded && phoneEl) {
+    const mobileReloadBtn = document.createElement('button');
+    mobileReloadBtn.type = 'button';
+    mobileReloadBtn.className = 'showreel-mobile-reload';
+    mobileReloadBtn.setAttribute('aria-label', `Reload ${displayUrlLabel}`);
+    mobileReloadBtn.setAttribute('title', 'Reload app preview');
+    mobileReloadBtn.innerHTML = reloadBtn.innerHTML;
+    mobileReloadBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      mobileReloadBtn.classList.remove('is-reloading');
+      void mobileReloadBtn.offsetWidth;
+      mobileReloadBtn.classList.add('is-reloading');
+      window.setTimeout(() => mobileReloadBtn.classList.remove('is-reloading'), 600);
+      reloadBtn.click();
+    });
+    phoneEl.append(mobileReloadBtn);
+  }
+
   web.append(bar, stage);
+
+  if (isMobileApp && expanded) {
+    const dock = document.createElement('div');
+    dock.className = 'showreel-mobile-dock';
+    const dockReload = document.createElement('button');
+    dockReload.type = 'button';
+    dockReload.className = 'showreel-mobile-dock-reload';
+    dockReload.setAttribute('aria-label', `Reload ${displayUrlLabel}`);
+    dockReload.innerHTML = `${reloadBtn.innerHTML}<span>RELOAD</span>`;
+    dockReload.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dockReload.classList.remove('is-reloading');
+      void dockReload.offsetWidth;
+      dockReload.classList.add('is-reloading');
+      window.setTimeout(() => dockReload.classList.remove('is-reloading'), 600);
+      reloadBtn.click();
+    });
+    dock.append(dockReload);
+    web.append(dock);
+  }
 
   function syncLightboxDevice() {
     if (!expanded || !viewportEl) return;
@@ -4744,16 +5106,36 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
       }
     } else {
       const targetW = LIGHTBOX_DEVICE_PRESETS.mobile.targetW;
-      if (stageW <= 430) {
-        viewportEl.style.width = '100%';
-        viewportEl.classList.remove('is-framed');
+      if (isMobileApp) {
+        const vw = window.innerWidth || stageW;
+        const framed = vw > 460;
+        viewportEl.classList.toggle('is-framed', framed);
+        viewportEl.style.width = framed ? '' : '100%';
+        const canvasEl = viewportEl.querySelector('.showreel-iphone-canvas') || viewportEl.querySelector('.showreel-web-viewport-screen');
+        const screenW = (canvasEl && canvasEl.clientWidth) || (framed ? Math.round((stageH - 20) * (390 / 844)) : stageW);
+        const screenH = (canvasEl && canvasEl.clientHeight) || stageH;
+        const scale = screenW > 0 ? screenW / targetW : 1;
+        if (Math.abs(scale - 1) > 0.005) {
+          frame.style.width = `${targetW}px`;
+          frame.style.height = `${Math.ceil(screenH / scale)}px`;
+          frame.style.transform = `scale(${scale.toFixed(4)})`;
+        } else {
+          frame.style.width = '100%';
+          frame.style.height = '100%';
+          frame.style.transform = 'none';
+        }
       } else {
-        viewportEl.style.width = `${targetW}px`;
-        viewportEl.classList.add('is-framed');
+        if (stageW <= 430) {
+          viewportEl.style.width = '100%';
+          viewportEl.classList.remove('is-framed');
+        } else {
+          viewportEl.style.width = `${targetW}px`;
+          viewportEl.classList.add('is-framed');
+        }
+        frame.style.width = '100%';
+        frame.style.height = '100%';
+        frame.style.transform = 'none';
       }
-      frame.style.width = '100%';
-      frame.style.height = '100%';
-      frame.style.transform = 'none';
     }
   }
 
@@ -4762,7 +5144,7 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
       syncLightboxDevice();
       return;
     }
-    const w = stage.clientWidth || 380;
+    const w = (isMobileApp && phoneScreenEl ? phoneScreenEl.clientWidth : stage.clientWidth) || (isMobileApp ? 180 : 380);
     const scale = Math.max(0.15, w / virtualW);
     web.style.setProperty('--web-scale', scale.toFixed(4));
   };
@@ -4779,13 +5161,151 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
     ro.observe(stage);
   }
 
+  let iphoneThemeCleanup = null;
+  const syncIphoneStatusBar = () => {
+    if (!isMobileApp || !web.isConnected) return;
+    const topBar = web.querySelector('.showreel-iphone-top');
+    const homeBar = web.querySelector('.showreel-iphone-home');
+    if (!topBar) return;
+    let doc = null;
+    let win = null;
+    try {
+      doc = frame.contentDocument;
+      win = frame.contentWindow;
+    } catch (err) {
+      return;
+    }
+    if (!doc || !win || !doc.body) return;
+
+    const parseRgba = (str) => {
+      if (!str || str === 'transparent') return null;
+      const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+    };
+
+    const parseGradientEdge = (bgImage) => {
+      if (!bgImage || !bgImage.includes('gradient')) return null;
+      const matches = Array.from(bgImage.matchAll(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/gi));
+      if (!matches.length) return null;
+      const isRadial = /radial-gradient/i.test(bgImage);
+      const stops = matches
+        .map((m) => ({ r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) }))
+        .filter((s) => s.a > 0.02);
+      if (!stops.length) return null;
+      if (isRadial) {
+        return stops.length >= 2 ? stops[stops.length - 1] : stops[0];
+      }
+      return stops[0];
+    };
+
+    const samplePoint = (x, y) => {
+      const stack = typeof doc.elementsFromPoint === 'function' ? doc.elementsFromPoint(x, y) : [];
+      const layers = [];
+      for (const el of stack) {
+        if (!el || el.nodeType !== 1) continue;
+        const cs = win.getComputedStyle(el);
+        const opacity = parseFloat(cs.opacity);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || opacity <= 0.05) continue;
+        let c = parseRgba(cs.backgroundColor);
+        if ((!c || c.a <= 0.02) && cs.backgroundImage && cs.backgroundImage.includes('gradient')) {
+          c = parseGradientEdge(cs.backgroundImage);
+        }
+        if (c && c.a > 0.02) {
+          layers.push({ r: c.r, g: c.g, b: c.b, a: Math.min(1, c.a * (Number.isFinite(opacity) ? opacity : 1)) });
+          if (layers[layers.length - 1].a >= 0.98) break;
+        }
+      }
+      if (!layers.length) {
+        const bodyBg = parseRgba(win.getComputedStyle(doc.body).backgroundColor) || parseRgba(win.getComputedStyle(doc.documentElement).backgroundColor);
+        if (bodyBg && bodyBg.a > 0.02) layers.push(bodyBg);
+      }
+      let out = { r: 255, g: 255, b: 255 };
+      for (let i = layers.length - 1; i >= 0; i -= 1) {
+        const l = layers[i];
+        out = {
+          r: Math.round(l.r * l.a + out.r * (1 - l.a)),
+          g: Math.round(l.g * l.a + out.g * (1 - l.a)),
+          b: Math.round(l.b * l.a + out.b * (1 - l.a))
+        };
+      }
+      return out;
+    };
+
+    const midX = Math.max(8, Math.round((win.innerWidth || 390) / 2));
+    const topRgb = samplePoint(midX, 6);
+    const topLum = (0.299 * topRgb.r + 0.587 * topRgb.g + 0.114 * topRgb.b) / 255;
+    topBar.style.backgroundColor = `rgb(${topRgb.r}, ${topRgb.g}, ${topRgb.b})`;
+    topBar.style.color = topLum < 0.56 ? '#ffffff' : '#111111';
+
+    if (homeBar) {
+      const botY = Math.max(8, Math.round((win.innerHeight || 760) - 8));
+      const botRgb = samplePoint(midX, botY);
+      const botLum = (0.299 * botRgb.r + 0.587 * botRgb.g + 0.114 * botRgb.b) / 255;
+      homeBar.style.backgroundColor = botLum < 0.56 ? 'rgba(255,255,255,.55)' : 'rgba(17,17,17,.36)';
+    }
+  };
+
+  let earlyPollId = 0;
+  const stopEarlyIphoneSync = () => {
+    if (!earlyPollId) return;
+    window.clearInterval(earlyPollId);
+    earlyPollId = 0;
+  };
+  const startEarlyIphoneSync = () => {
+    if (!isMobileApp) return;
+    stopEarlyIphoneSync();
+    let ticks = 0;
+    earlyPollId = window.setInterval(() => {
+      ticks += 1;
+      if (!web.isConnected || ticks > 22) {
+        stopEarlyIphoneSync();
+        return;
+      }
+      syncIphoneStatusBar();
+    }, 90);
+  };
+
   frame.addEventListener('load', () => {
     const currentSrc = frame.getAttribute('src');
     if (!currentSrc || currentSrc === 'about:blank') return;
     loading.hidden = true;
+    if (!isMobileApp) return;
+    stopEarlyIphoneSync();
+    if (iphoneThemeCleanup) { iphoneThemeCleanup(); iphoneThemeCleanup = null; }
+    let rafId = 0;
+    const scheduleSync = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        syncIphoneStatusBar();
+      });
+    };
+    syncIphoneStatusBar();
+    const timers = [120, 350, 800, 1500, 2400].map((ms) => window.setTimeout(syncIphoneStatusBar, ms));
+    let mo = null;
+    let frameWin = null;
+    try {
+      const doc = frame.contentDocument;
+      frameWin = frame.contentWindow;
+      if (doc && 'MutationObserver' in window) {
+        mo = new MutationObserver(scheduleSync);
+        mo.observe(doc.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'], subtree: true, childList: true });
+      }
+      if (frameWin) frameWin.addEventListener('scroll', scheduleSync, { passive: true });
+    } catch (err) { /* ignore cross-origin */ }
+    iphoneThemeCleanup = () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      if (rafId) cancelAnimationFrame(rafId);
+      if (mo) mo.disconnect();
+      if (frameWin) {
+        try { frameWin.removeEventListener('scroll', scheduleSync); } catch (err) { /* ignore */ }
+      }
+    };
   });
   if (expanded) {
     frame.src = liveHref;
+    startEarlyIphoneSync();
   } else if (isHtmlOnly) {
     frame.src = 'about:blank';
     frame.dataset.queuedSrc = liveHref;
@@ -4802,6 +5322,7 @@ const createWebsitePreview = (entry, { expanded = false } = {}) => {
                 delete frame.dataset.queuedSrc;
                 delete frame.dataset.parkedWebSrc;
                 frame.src = nextSrc;
+                startEarlyIphoneSync();
               }
               if (!compactWeb) io.unobserve(web);
             } else if (compactWeb) {
@@ -5028,7 +5549,7 @@ const buildGraphicsItem = (entry, index, chipFallback = 'DESIGN') => {
   }
   const web = createWebsitePreview(entry);
   item.append(web);
-  item.dataset.shape = 'horizontal';
+  item.dataset.shape = web.classList.contains('is-mobile-app') ? 'vertical' : 'horizontal';
   attachExpand(item, web);
   return item;
 };/* ---------- folder-driven showcase engine (Conversion Engine, Graphics, Motion, Waves, Archive) ---------- */
@@ -7331,14 +7852,18 @@ if (!reducedMotion && !isEmbeddedFrame) {
         : VIDEO_RE.test(rawPath)
           ? 'video'
           : 'image';
+      const isMobileApp = /(?:^|\/)sample-work\/mobile\//i.test(safeDecodeShowcase(rawPath));
+      const isWebCard = !isMobileApp && (/(?:^|\/)sample-work\/web-and-commerce\//i.test(safeDecodeShowcase(rawPath)) || kind === 'html');
       const isLogo = kind === 'image' && /\.svg$/i.test(rawPath);
-      const defaultAspect = kind === 'html'
-        ? (/\/mobile\//i.test(rawPath) ? 9 / 16 : 16 / 10)
-        : kind === 'video'
-          ? 16 / 9
-          : isLogo
-            ? 1
-            : 4 / 3;
+      const defaultAspect = isMobileApp
+        ? 390 / 844
+        : kind === 'html'
+          ? 16 / 10
+          : kind === 'video'
+            ? 16 / 9
+            : isLogo
+              ? 1
+              : 4 / 3;
       const htmlUrl = kind === 'html'
         ? encodedUrl
         : rawTarget
@@ -7350,11 +7875,14 @@ if (!reducedMotion && !isEmbeddedFrame) {
         htmlUrl,
         hasCustomLabel: Boolean(customLabel),
         kind,
+        isMobileApp,
+        isWebCard,
         isLogo,
         offsetY,
         aspect: defaultAspect,
         sourceLabel: formatSourceLabel(rawPath),
-        title: formatFileTitle(rawPath, customLabel)
+        title: formatFileTitle(rawPath, customLabel),
+        urlEls: []
       });
     }
     return entries;
@@ -7380,21 +7908,32 @@ if (!reducedMotion && !isEmbeddedFrame) {
     if (!items.length) return;
 
     // Fetch local HTML titles and pair video previews with sibling .html pages when present
+    const updateWebBarLabels = (item, labelText) => {
+      if (!item.urlEls || !item.urlEls.length) return;
+      const formatted = formatWebsiteComDomain(labelText || item.title || item.sourceLabel);
+      item.urlEls.forEach((el) => { el.textContent = formatted; });
+    };
     items.forEach((item) => {
       if (item.kind === 'html' && !/^https?:\/\//i.test(item.encodedUrl)) {
         discoverLocalHtmlTitle(item.encodedUrl).then((discovered) => {
-          if (discovered && !item.hasCustomLabel) item.title = discovered;
+          if (discovered && !item.hasCustomLabel) {
+            item.title = discovered;
+            updateWebBarLabels(item, discovered);
+          }
         });
       } else if (item.kind === 'video') {
         const resolveTitle = (targetUrl) => {
           if (!targetUrl || /^https?:\/\//i.test(targetUrl) || item.hasCustomLabel) return;
           discoverLocalHtmlTitle(targetUrl).then((discovered) => {
-            if (discovered) item.title = discovered;
+            if (discovered) {
+              item.title = discovered;
+              updateWebBarLabels(item, discovered);
+            }
           });
         };
         if (item.htmlUrl) {
           resolveTitle(item.htmlUrl);
-        } else if (!/^https?:\/\//i.test(item.rawPath) && /\/web-and-commerce\//i.test(item.rawPath)) {
+        } else if (!/^https?:\/\//i.test(item.rawPath) && /\/(?:web-and-commerce|mobile)\//i.test(item.rawPath)) {
           const siblingHtml = encodeShowcasePath(item.rawPath.replace(VIDEO_RE, '.html'));
           probeShowcaseHtml(siblingHtml).then((found) => {
             if (!found) return;
@@ -7413,14 +7952,126 @@ if (!reducedMotion && !isEmbeddedFrame) {
       isDuplicate: i >= items.length
     }));
 
+    const syncSneakIphoneBar = (iframeEl, topBar, homeBar) => {
+      if (!iframeEl || !topBar || !iframeEl.isConnected) return;
+      let doc = null;
+      let win = null;
+      try {
+        doc = iframeEl.contentDocument;
+        win = iframeEl.contentWindow;
+      } catch (err) { return; }
+      if (!doc || !win || !doc.body) return;
+      const parseRgba = (str) => {
+        if (!str || str === 'transparent') return null;
+        const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+        if (!m) return null;
+        return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+      };
+      const parseGrad = (bgImage) => {
+        if (!bgImage || !bgImage.includes('gradient')) return null;
+        const matches = Array.from(bgImage.matchAll(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/gi));
+        const stops = matches.map((m) => ({ r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) })).filter((s) => s.a > 0.02);
+        if (!stops.length) return null;
+        return /radial-gradient/i.test(bgImage) ? stops[stops.length - 1] : stops[0];
+      };
+      const samplePt = (x, y) => {
+        const stack = typeof doc.elementsFromPoint === 'function' ? doc.elementsFromPoint(x, y) : [];
+        const layers = [];
+        for (const el of stack) {
+          if (!el || el.nodeType !== 1) continue;
+          const cs = win.getComputedStyle(el);
+          const opacity = parseFloat(cs.opacity);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || opacity <= 0.05) continue;
+          let c = parseRgba(cs.backgroundColor);
+          if ((!c || c.a <= 0.02) && cs.backgroundImage && cs.backgroundImage.includes('gradient')) c = parseGrad(cs.backgroundImage);
+          if (c && c.a > 0.02) {
+            layers.push({ r: c.r, g: c.g, b: c.b, a: Math.min(1, c.a * (Number.isFinite(opacity) ? opacity : 1)) });
+            if (layers[layers.length - 1].a >= 0.98) break;
+          }
+        }
+        if (!layers.length) {
+          const bodyBg = parseRgba(win.getComputedStyle(doc.body).backgroundColor) || parseRgba(win.getComputedStyle(doc.documentElement).backgroundColor);
+          if (bodyBg && bodyBg.a > 0.02) layers.push(bodyBg);
+        }
+        let out = { r: 255, g: 255, b: 255 };
+        for (let i = layers.length - 1; i >= 0; i -= 1) {
+          const l = layers[i];
+          out = { r: Math.round(l.r * l.a + out.r * (1 - l.a)), g: Math.round(l.g * l.a + out.g * (1 - l.a)), b: Math.round(l.b * l.a + out.b * (1 - l.a)) };
+        }
+        return out;
+      };
+      const midX = Math.max(8, Math.round((win.innerWidth || 390) / 2));
+      const topRgb = samplePt(midX, 6);
+      const topLum = (0.299 * topRgb.r + 0.587 * topRgb.g + 0.114 * topRgb.b) / 255;
+      topBar.style.backgroundColor = `rgb(${topRgb.r}, ${topRgb.g}, ${topRgb.b})`;
+      topBar.style.color = topLum < 0.56 ? '#ffffff' : '#111111';
+      if (homeBar) {
+        const botRgb = samplePt(midX, Math.max(8, Math.round((win.innerHeight || 760) - 8)));
+        const botLum = (0.299 * botRgb.r + 0.587 * botRgb.g + 0.114 * botRgb.b) / 255;
+        homeBar.style.backgroundColor = botLum < 0.56 ? 'rgba(255,255,255,.55)' : 'rgba(17,17,17,.36)';
+      }
+    };
+
     const cards = slideEntries.map(({ item, isDuplicate }) => {
       const card = document.createElement('div');
-      card.className = 'sneak-peek-card' + (item.isLogo ? ' is-logo' : '');
+      card.className = 'sneak-peek-card'
+        + (item.isLogo ? ' is-logo' : '')
+        + (item.isWebCard ? ' is-web-card' : '')
+        + (item.isMobileApp ? ' is-mobile-app' : '');
       if (isDuplicate) card.setAttribute('aria-hidden', 'true');
 
       let mediaEl = null;
       let htmlWrap = null;
       let iframeEl = null;
+      let canvasEl = null;
+      let iphoneTopEl = null;
+      let iphoneHomeEl = null;
+      let containerTarget = card;
+
+      if (item.isWebCard) {
+        const bar = document.createElement('div');
+        bar.className = 'sneak-peek-web-bar';
+        bar.setAttribute('aria-hidden', 'true');
+        const dots = document.createElement('span');
+        dots.className = 'sneak-peek-web-dots';
+        dots.innerHTML = '<i></i><i></i><i></i>';
+        const urlPill = document.createElement('span');
+        urlPill.className = 'sneak-peek-web-url';
+        urlPill.textContent = formatWebsiteComDomain(item.title || item.sourceLabel);
+        item.urlEls.push(urlPill);
+        bar.append(dots, urlPill);
+        const body = document.createElement('div');
+        body.className = 'sneak-peek-web-body';
+        card.append(bar, body);
+        containerTarget = body;
+        canvasEl = body;
+      } else if (item.isMobileApp) {
+        const screen = document.createElement('div');
+        screen.className = 'sneak-peek-phone-screen';
+        const top = document.createElement('div');
+        top.className = 'showreel-iphone-top';
+        top.setAttribute('aria-hidden', 'true');
+        top.innerHTML = ''
+          + '<span class="showreel-iphone-time">9:41</span>'
+          + '<span class="showreel-iphone-island"></span>'
+          + '<span class="showreel-iphone-status">'
+          + '<svg viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>'
+          + '<svg viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.2 3.8a9 9 0 0 1 12.6 0"/><path d="M3.7 6.5a5.5 5.5 0 0 1 7.6 0"/><circle cx="7.5" cy="9.4" r="1.1" fill="currentColor" stroke="none"/></svg>'
+          + '<svg viewBox="0 0 25 12" fill="none"><rect x=".75" y="1" width="20.5" height="10" rx="2.6" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.8" width="16.8" height="6.4" rx="1.4" fill="currentColor"/><path d="M23 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor"/></svg>'
+          + '</span>';
+        const canvas = document.createElement('div');
+        canvas.className = 'showreel-iphone-canvas';
+        const bottom = document.createElement('div');
+        bottom.className = 'showreel-iphone-bottom';
+        bottom.setAttribute('aria-hidden', 'true');
+        bottom.innerHTML = '<span class="showreel-iphone-home"></span>';
+        screen.append(top, canvas, bottom);
+        card.appendChild(screen);
+        containerTarget = canvas;
+        canvasEl = canvas;
+        iphoneTopEl = top;
+        iphoneHomeEl = bottom.querySelector('.showreel-iphone-home');
+      }
 
       if (item.kind === 'html') {
         htmlWrap = document.createElement('div');
@@ -7432,8 +8083,14 @@ if (!reducedMotion && !isEmbeddedFrame) {
         iframeEl.setAttribute('aria-hidden', 'true');
         iframeEl.referrerPolicy = 'no-referrer';
         iframeEl.dataset.src = item.encodedUrl;
+        if (item.isMobileApp && iphoneTopEl) {
+          iframeEl.addEventListener('load', () => {
+            syncSneakIphoneBar(iframeEl, iphoneTopEl, iphoneHomeEl);
+            [150, 500, 1100, 2000].forEach((ms) => window.setTimeout(() => syncSneakIphoneBar(iframeEl, iphoneTopEl, iphoneHomeEl), ms));
+          });
+        }
         htmlWrap.appendChild(iframeEl);
-        card.appendChild(htmlWrap);
+        containerTarget.appendChild(htmlWrap);
       } else if (item.kind === 'video') {
         const video = document.createElement('video');
         video.muted = true;
@@ -7446,13 +8103,13 @@ if (!reducedMotion && !isEmbeddedFrame) {
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
         video.addEventListener('loadedmetadata', () => {
-          if (video.videoWidth && video.videoHeight) {
+          if (video.videoWidth && video.videoHeight && !item.isMobileApp) {
             item.aspect = video.videoWidth / video.videoHeight;
           }
         });
         video.src = item.encodedUrl;
         mediaEl = video;
-        card.appendChild(video);
+        containerTarget.appendChild(video);
       } else {
         const img = document.createElement('img');
         img.loading = 'lazy';
@@ -7461,17 +8118,17 @@ if (!reducedMotion && !isEmbeddedFrame) {
         img.alt = `${item.sourceLabel} — ${item.title}`;
         img.style.objectPosition = `50% ${50 - (item.offsetY / 250) * 50}%`;
         img.addEventListener('load', () => {
-          if (img.naturalWidth && img.naturalHeight) {
+          if (img.naturalWidth && img.naturalHeight && !item.isMobileApp) {
             item.aspect = img.naturalWidth / img.naturalHeight;
           }
         });
         img.src = item.encodedUrl;
         mediaEl = img;
-        card.appendChild(img);
+        containerTarget.appendChild(img);
       }
 
       scene.appendChild(card);
-      return { card, item, mediaEl, iframeEl, lastFilter: '', loadedIframe: false };
+      return { card, item, mediaEl, iframeEl, canvasEl, iphoneTopEl, iphoneHomeEl, lastFilter: '', loadedIframe: false };
     });
 
     const inspectCard = (cardObj) => {
@@ -7481,10 +8138,11 @@ if (!reducedMotion && !isEmbeddedFrame) {
         const targetUrl = item.htmlUrl || item.encodedUrl;
         const isRemoteTarget = /^https?:\/\//i.test(targetUrl);
         const proxy = document.createElement('div');
-        proxy.className = 'showreel-web is-html-preview';
+        proxy.className = 'showreel-web is-html-preview' + (item.isMobileApp ? ' is-mobile-app' : '');
         proxy.dataset.href = targetUrl;
         proxy._webEntry = {
           href: targetUrl,
+          isMobileApp: item.isMobileApp,
           externalHref: isRemoteTarget ? targetUrl : null,
           htmlFile: isRemoteTarget ? null : targetUrl,
           previewVideo: item.kind === 'video' ? item.encodedUrl : null,
@@ -7658,17 +8316,26 @@ if (!reducedMotion && !isEmbeddedFrame) {
           const softness = Math.pow(distance, 1.28) * BLUR;
 
           const aspect = c.item.aspect || 4 / 3;
-          const area = 210 * 210;
-          const rawW = Math.sqrt(area * aspect);
-          const baseW = clamp(rawW, 145, 280);
-          const baseH = clamp(baseW / aspect, 145, 255);
+          let baseW;
+          let baseH;
+          if (c.item.isMobileApp) {
+            baseH = 264;
+            baseW = baseH * (390 / 844);
+          } else {
+            const area = 210 * 210;
+            const rawW = Math.sqrt(area * aspect);
+            baseW = clamp(rawW, 145, 280);
+            baseH = clamp(baseW / aspect, 145, 255);
+          }
           const w = baseW * scale;
           const h = baseH * scale;
 
           const el = c.card;
           el.style.width = `${w.toFixed(1)}px`;
           el.style.height = `${h.toFixed(1)}px`;
-          el.style.borderRadius = `${((Math.min(w, h) / 2) * CORNER_RADIUS / 100).toFixed(2)}px`;
+          if (!c.item.isMobileApp) {
+            el.style.borderRadius = `${((Math.min(w, h) / 2) * CORNER_RADIUS / 100).toFixed(2)}px`;
+          }
           el.style.margin = `${(-h / 2).toFixed(1)}px 0 0 ${(-w / 2).toFixed(1)}px`;
           el.style.zIndex = String(Math.round(near * 100));
           el.style.opacity = (0.22 + 0.78 * near).toFixed(3);
@@ -7688,13 +8355,19 @@ if (!reducedMotion && !isEmbeddedFrame) {
             if (shouldLoad && !c.loadedIframe) {
               c.loadedIframe = true;
               c.iframeEl.src = c.iframeEl.dataset.src || '';
+              if (c.item.isMobileApp && c.iphoneTopEl) {
+                [120, 350, 750].forEach((ms) => window.setTimeout(() => syncSneakIphoneBar(c.iframeEl, c.iphoneTopEl, c.iphoneHomeEl), ms));
+              }
             }
             if (c.loadedIframe) {
-              const vw = aspect < 1 ? 390 : 1280;
-              const vh = Math.round(vw / aspect);
+              const targetBoxW = (c.canvasEl && c.canvasEl.clientWidth) || w;
+              const targetBoxH = (c.canvasEl && c.canvasEl.clientHeight) || h;
+              const vw = c.item.isMobileApp || aspect < 1 ? 390 : 1280;
+              const sc = targetBoxW / vw;
+              const vh = sc > 0 ? Math.ceil(targetBoxH / sc) : Math.round(vw / aspect);
               c.iframeEl.style.width = `${vw}px`;
               c.iframeEl.style.height = `${vh}px`;
-              c.iframeEl.style.transform = `scale(${(w / vw).toFixed(4)})`;
+              c.iframeEl.style.transform = `scale(${sc.toFixed(4)})`;
             }
           } else if (c.mediaEl && c.item.kind === 'video') {
             if (absPos < 4.5) {
