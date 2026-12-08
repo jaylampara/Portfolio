@@ -2610,7 +2610,7 @@ html[data-theme="light"] .nav-channel:hover, html[data-theme="light"] .nav-chann
   overflow: visible;
   padding: 3px;
   border: 0;
-  border-radius: 26px !important;
+  border-radius: var(--phone-radius, 26px) !important;
   background: linear-gradient(145deg, #353a38 0%, #151817 45%, #2a2f2d 100%);
   box-shadow: 0 22px 54px rgba(0, 0, 0, .68), 0 0 0 1px rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .14);
 }
@@ -2647,11 +2647,12 @@ html[data-theme="light"] .nav-channel:hover, html[data-theme="light"] .nav-chann
   flex: 1;
   min-height: 0;
   width: 100%;
+  container-type: inline-size;
   overflow: hidden;
   isolation: isolate;
   background: #fff;
   border: 3.5px solid #000;
-  border-radius: 23px;
+  border-radius: calc(var(--phone-radius, 26px) - 3px);
   pointer-events: none;
 }
 .sneak-peek-phone-screen::after {
@@ -2662,14 +2663,14 @@ html[data-theme="light"] .nav-channel:hover, html[data-theme="light"] .nav-chann
   pointer-events: none;
   background: linear-gradient(125deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .01) 32%, transparent 50%);
 }
-.sneak-peek-phone-screen .showreel-iphone-top { padding: 4px 8px 3px; gap: 3px; }
-.sneak-peek-phone-screen .showreel-iphone-time { font-size: 6.5px; padding-left: 1px; }
-.sneak-peek-phone-screen .showreel-iphone-island { width: 42px; height: 11px; }
-.sneak-peek-phone-screen .showreel-iphone-island::after { right: 4px; width: 3.5px; height: 3.5px; }
-.sneak-peek-phone-screen .showreel-iphone-status { gap: 2px; }
-.sneak-peek-phone-screen .showreel-iphone-status svg { height: 5.5px; }
-.sneak-peek-phone-screen .showreel-iphone-bottom { bottom: 4px; }
-.sneak-peek-phone-screen .showreel-iphone-home { width: 48px; height: 2.5px; }
+.sneak-peek-phone-screen .showreel-iphone-top { padding: 3.6cqi 4cqi 3cqi; gap: 1.8cqi; }
+.sneak-peek-phone-screen .showreel-iphone-time { font-size: clamp(4.5px, 5.2cqi, 8px); justify-self: center; padding-left: 0; }
+.sneak-peek-phone-screen .showreel-iphone-island { width: 31cqi; height: 8.8cqi; }
+.sneak-peek-phone-screen .showreel-iphone-island::after { right: 2.6cqi; width: 2.6cqi; height: 2.6cqi; }
+.sneak-peek-phone-screen .showreel-iphone-status { gap: 1.6cqi; justify-self: center; padding-right: 0; }
+.sneak-peek-phone-screen .showreel-iphone-status svg { height: clamp(3.8px, 4.4cqi, 6.5px); width: auto; }
+.sneak-peek-phone-screen .showreel-iphone-bottom { bottom: 3cqi; }
+.sneak-peek-phone-screen .showreel-iphone-home { width: 36cqi; height: clamp(1.8px, 2cqi, 3px); }
 .sneak-peek-hud {
   position: absolute;
   bottom: clamp(20px, 3vh, 36px);
@@ -2735,6 +2736,10 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
   .sneak-peek-stage { touch-action: pan-y; }
   .sneak-peek-head, .sneak-peek-hud { padding-inline: 18px; }
   .sneak-peek-hint { display: none; }
+  .sneak-peek-card.is-mobile-app { padding: 2px; }
+  .sneak-peek-card.is-mobile-app::before { left: -2px; width: 1.5px; height: 11px; box-shadow: 0 16px 0 #2f3432, 0 30px 0 #2f3432; }
+  .sneak-peek-card.is-mobile-app::after { right: -2px; width: 1.5px; height: 22px; }
+  .sneak-peek-phone-screen { border-width: 2.5px; border-radius: calc(var(--phone-radius, 16px) - 2px); }
 }
     </style>
   </head>
@@ -8321,10 +8326,9 @@ if (!reducedMotion && !isEmbeddedFrame) {
 
     section.hidden = false;
 
-    const MIN_SLIDES = 16;
-    const slideEntries = Array.from({ length: Math.max(items.length, MIN_SLIDES) }, (_, i) => ({
-      item: items[i % items.length],
-      isDuplicate: i >= items.length
+    const slideEntries = items.map((item) => ({
+      item,
+      isDuplicate: false
     }));
 
     const syncSneakIphoneBar = (iframeEl, topBar, homeBar) => {
@@ -8656,6 +8660,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
           el.style.height = `${h.toFixed(1)}px`;
           if (!c.item.isMobileApp) {
             el.style.borderRadius = `${((Math.min(w, h) / 2) * CORNER_RADIUS / 100).toFixed(2)}px`;
+          } else {
+            el.style.setProperty('--phone-radius', `${(w * 0.19).toFixed(1)}px`);
           }
           el.style.margin = `${(-h / 2).toFixed(1)}px 0 0 ${(-w / 2).toFixed(1)}px`;
           el.style.zIndex = String(Math.round(near * 100));
