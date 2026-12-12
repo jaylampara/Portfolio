@@ -3081,7 +3081,7 @@ const applyTheme = (mode, persist = true) => {
   themeToggle?.setAttribute('aria-pressed', String(mode === 'light'));
   document.querySelectorAll('[data-theme-icon]').forEach((el) => { el.textContent = mode === 'light' ? '☀' : '☾'; });
   document.querySelectorAll('[data-theme-label]').forEach((el) => { el.textContent = mode === 'light' ? 'LIGHT MODE' : 'DARK MODE'; });
-  if (window.$crisp && typeof window.$crisp.is === 'function') { window.$crisp.push(['config', 'color:theme', [mode === 'light' ? 'green' : 'light_green']]); }
+  if (window.LampChat && typeof window.LampChat.setTheme === 'function') { window.LampChat.setTheme(mode); }
   if (persist) { try { localStorage.setItem('jl-theme', mode); } catch (error) { /* private browsing: choice stays per-visit */ } }
 };
 let savedTheme = null;
@@ -7711,7 +7711,7 @@ if (contactForm) {
     }
   };
 
-  contactForm.addEventListener('submit', (event) => {
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submitButton?.disabled || !contactForm.reportValidity()) return;
     const data = new FormData(contactForm);
@@ -7722,14 +7722,32 @@ if (contactForm) {
     const message = (data.get('message') || '').toString().trim();
     const mailto = buildInquiryMailto(name, email, project, message);
 
-    if (window.$crisp) {
-      if (name) window.$crisp.push(['set', 'user:nickname', [name]]);
-      if (email) window.$crisp.push(['set', 'user:email', [email]]);
-      if (project) window.$crisp.push(['set', 'session:data', [[['project_type', project]]]]);
-      window.$crisp.push(['set', 'session:segments', [['portfolio-inquiry']]]);
-      window.$crisp.push(['do', 'message:send', ['text', `[Project Inquiry — ${project || 'General'}]\n${message}`]]);
-      setStatus('success', `Thank you${name ? `, ${name}` : ''} — your inquiry has been sent to live chat. I’ll reply shortly.`);
-      contactForm.reset();
+    if (window.LampChat && typeof window.LampChat.sendMessage === 'function') {
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'SENDING …';
+      }
+      setStatus('pending', 'Sending your inquiry to live chat …');
+      try {
+        if (name || email) window.LampChat.identify?.({ name, email });
+        if (project) window.LampChat.setMetadata?.({ project_type: project });
+        window.LampChat.addLabels?.(['portfolio-inquiry']);
+        const result = await Promise.resolve(
+          window.LampChat.sendMessage(`[Project Inquiry — ${project || 'General'}]\n${message}`)
+        );
+        if (result && result.ok === false) {
+          throw new Error(result.error || 'Failed to send message');
+        }
+        setStatus('success', `Thank you${name ? `, ${name}` : ''} — your inquiry has been sent to live chat. I’ll reply shortly.`);
+        contactForm.reset();
+      } catch (err) {
+        setStatus('error', 'Couldn’t send to live chat right now. ', mailto);
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = submitLabel;
+        }
+      }
     } else {
       setStatus('error', 'Live chat is unavailable right now. ', mailto);
     }
@@ -10311,6 +10329,6 @@ if (!reducedMotion && !isEmbeddedFrame) {
 portfolioViewState.restore();
 </script>
     <!-- Self-contained export: portrait, résumé, CSS, and JavaScript are embedded. -->
-    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="9be0d2f4-70bf-4a55-bcd3-ac79e73bc7fb";window.CRISP_READY_TRIGGER=function(){window.$crisp.push(["config","color:theme",[document.documentElement.dataset.theme==="light"?"green":"light_green"]]);};(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+    <script src="https://lamp-live-chat.vercel.app/widget.js" data-workspace="jay-portfolio-mk0p" async></script>
   </body>
 </html>
