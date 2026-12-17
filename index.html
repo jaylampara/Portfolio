@@ -1242,6 +1242,8 @@ html[data-theme="light"] .coverflow-stage .project:not(.is-active) .coverflow-di
   height: 100%;
   display: block;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 .hp {
   position: absolute;
@@ -1292,13 +1294,11 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   .hp-stage {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .45) 16%, #000 42%),
-      linear-gradient(to top, transparent 0%, #000 24%),
-      linear-gradient(to bottom, transparent 0%, #000 14%);
+      linear-gradient(to top, transparent 0%, #000 24%);
     -webkit-mask-composite: source-in;
     mask-image:
       linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .45) 16%, #000 42%),
-      linear-gradient(to top, transparent 0%, #000 24%),
-      linear-gradient(to bottom, transparent 0%, #000 14%);
+      linear-gradient(to top, transparent 0%, #000 24%);
     mask-composite: intersect;
   }
 }
@@ -2850,6 +2850,60 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
   .sneak-peek-card.is-mobile-app::after { right: -2px; width: 1.5px; height: 22px; }
   .sneak-peek-phone-screen { border-width: 2.5px; border-radius: calc(var(--phone-radius, 16px) - 2px); }
 }
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+.footer > :not(.footer-code-cv) {
+  position: relative;
+  z-index: 1;
+}
+.footer-code-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .85) 38%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .85) 38%, #000 100%);
+}
+.metrics-band {
+  position: relative;
+}
+.metrics-band > :not(.metrics-code-cv) {
+  position: relative;
+  z-index: 1;
+}
+.metrics-code-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) [data-lampchat-host],
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) [id*="lampchat" i],
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) [id*="lamp-chat" i],
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) [class*="lampchat" i],
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) [class*="lamp-chat" i],
+body:has(.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])) iframe[src*="lamp-live-chat"],
+html[data-modal-open] [data-lampchat-host] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
     </style>
   </head>
   <body>
@@ -2977,6 +3031,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
         <div class="metric reveal" data-delay="100"><span class="metric-number">02</span><p>Creative Operations<br />&amp; Direction</p></div>
         <div class="metric reveal" data-delay="200"><span class="metric-number">03</span><p>Multimedia<br />Execution</p></div>
         <div class="availability reveal" data-delay="300"><span class="availability-ring"></span><p>NOW BOOKING<br /><strong>Q1 2027 PROJECTS</strong></p></div>
+        <canvas class="metrics-code-cv" aria-hidden="true"></canvas>
       </section>
 
       <!-- Hidden for now: Profile section
@@ -3189,6 +3244,7 @@ html[data-theme="light"] .sneak-peek-card.is-logo img {
     </div>
 
     <footer class="footer section-wrap">
+      <canvas class="footer-code-cv" aria-hidden="true"></canvas>
       <a class="brand" href="#top"><span class="brand-mark">JL</span><span>JAY LAMPARA</span></a>
       <p>© <span id="year"></span> — Systems minded. Creatively driven. Designed by Jay Lampara</p>
       <a href="#top" class="back-top">BACK TO TOP <span>↑</span></a>
@@ -9862,17 +9918,115 @@ if (!reducedMotion && !isEmbeddedFrame) {
   hero.addEventListener('pointerleave', leave);
   hero.addEventListener('pointerdown', touchTap);
 
+  const footerEl = document.querySelector('.footer');
+  const footerCv = footerEl && footerEl.querySelector('.footer-code-cv');
+  const footerCtx = footerCv ? footerCv.getContext('2d') : null;
+  const drawFooterCode = () => {
+    if (!footerEl || !footerCv || !footerCtx || dead) return;
+    const r = footerEl.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    const fDpr = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1;
+    const fCw = r.width < 520 ? 8 : 11;
+    const fCh = fCw * 2;
+    footerCv.width = Math.round(r.width * fDpr);
+    footerCv.height = Math.round(r.height * fDpr);
+    const fCols = Math.ceil(r.width / fCw);
+    const fRows = Math.ceil(r.height / fCh);
+    const light = isLight();
+    footerCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+    footerCtx.clearRect(0, 0, r.width, r.height);
+    footerCtx.font = `600 ${Math.round(fCw * 1.45)}px ${fam}`;
+    footerCtx.textBaseline = 'top';
+    footerCtx.globalAlpha = light ? 0.075 : 0.055;
+    for (let row = 0; row < fRows; row++) {
+      const y = row * fCh;
+      for (let col = 0; col < fCols; col++) {
+        const idx = row * fCols + col;
+        footerCtx.fillStyle = (idx % 7 === 0) ? `rgb(${rgb.a})` : `rgb(${rgb.i})`;
+        footerCtx.fillText(SRC[(idx * 3) % SRC.length], col * fCw, y + 2);
+      }
+    }
+    footerCtx.save();
+    footerCtx.globalCompositeOperation = 'destination-out';
+    footerCtx.globalAlpha = 1;
+    const g = footerCtx.createLinearGradient(0, 0, r.width, 0);
+    g.addColorStop(0, 'rgba(0,0,0,0.45)');
+    g.addColorStop(0.18, 'rgba(0,0,0,0)');
+    g.addColorStop(0.42, 'rgba(0,0,0,0.35)');
+    g.addColorStop(0.58, 'rgba(0,0,0,0.35)');
+    g.addColorStop(0.82, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,0.45)');
+    footerCtx.fillStyle = g;
+    footerCtx.fillRect(0, 0, r.width, r.height);
+    footerCtx.restore();
+    footerCtx.globalAlpha = 1;
+  };
+
+  const metricsBandEl = document.querySelector('.metrics-band');
+  const metricsCv = metricsBandEl && metricsBandEl.querySelector('.metrics-code-cv');
+  const metricsCtx = metricsCv ? metricsCv.getContext('2d') : null;
+  const drawMetricsCode = () => {
+    if (!metricsBandEl || !metricsCv || !metricsCtx || dead) return;
+    const r = metricsBandEl.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    const mDpr = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1;
+    const mCw = r.width < 520 ? 8 : 11;
+    const mCh = mCw * 2;
+    metricsCv.width = Math.round(r.width * mDpr);
+    metricsCv.height = Math.round(r.height * mDpr);
+    const mCols = Math.ceil(r.width / mCw);
+    const mRows = Math.ceil(r.height / mCh);
+    const light = isLight();
+    metricsCtx.setTransform(mDpr, 0, 0, mDpr, 0, 0);
+    metricsCtx.clearRect(0, 0, r.width, r.height);
+    metricsCtx.font = `600 ${Math.round(mCw * 1.45)}px ${fam}`;
+    metricsCtx.textBaseline = 'top';
+    metricsCtx.globalAlpha = light ? 0.075 : 0.055;
+    for (let row = 0; row < mRows; row++) {
+      const y = row * mCh;
+      for (let col = 0; col < mCols; col++) {
+        const idx = row * mCols + col;
+        metricsCtx.fillStyle = (idx % 7 === 0) ? `rgb(${rgb.a})` : `rgb(${rgb.i})`;
+        metricsCtx.fillText(SRC[(idx * 5 + 11) % SRC.length], col * mCw, y + 2);
+      }
+    }
+    metricsCtx.save();
+    metricsCtx.globalCompositeOperation = 'destination-out';
+    metricsCtx.globalAlpha = 1;
+    metricsBandEl.querySelectorAll('.metric, .availability').forEach((item) => {
+      const ir = item.getBoundingClientRect();
+      const cx = (ir.left - r.left) + ir.width * 0.45;
+      const cy = (ir.top - r.top) + ir.height * 0.5;
+      const rx = Math.max(70, ir.width * 0.52);
+      const ry = Math.max(36, ir.height * 0.65);
+      metricsCtx.save();
+      metricsCtx.translate(cx, cy);
+      metricsCtx.scale(rx, ry);
+      const g = metricsCtx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, 'rgba(0,0,0,0.55)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      metricsCtx.fillStyle = g;
+      metricsCtx.fillRect(-1.1, -1.1, 2.2, 2.2);
+      metricsCtx.restore();
+    });
+    metricsCtx.restore();
+    metricsCtx.globalAlpha = 1;
+  };
+
   if ('ResizeObserver' in window) {
     new ResizeObserver(size).observe(stageEl);
     new ResizeObserver(bgSize).observe(hero);
+    if (footerEl) new ResizeObserver(drawFooterCode).observe(footerEl);
+    if (metricsBandEl) new ResizeObserver(drawMetricsCode).observe(metricsBandEl);
   } else {
-    window.addEventListener('resize', () => { size(); bgSize(); });
+    window.addEventListener('resize', () => { size(); bgSize(); drawFooterCode(); drawMetricsCode(); });
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis) { kick(); bgKick(); } }, { threshold: 0.05 }).observe(hero);
   }
   [imgs.dark, imgs.light].forEach((img) => { if (img && !ready(img)) img.addEventListener('load', () => { sample(); kick(); }); });
-  new MutationObserver(() => { readColors(); sample(); kick(); bgKick(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => { readColors(); sample(); kick(); bgKick(); drawFooterCode(); drawMetricsCode(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* View source / View render */
   let source = false;
@@ -10488,6 +10642,40 @@ if (!reducedMotion && !isEmbeddedFrame) {
   window.addEventListener('load', paintSnapshot);
   new MutationObserver(paintSnapshot).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   paintSnapshot();
+})();
+(() => {
+  const MODAL_SEL = '.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden]), [role="dialog"]:not([hidden])';
+  const isLampNode = (el) => {
+    if (!(el instanceof Element)) return false;
+    if (el.hasAttribute('data-lampchat-host')) return true;
+    const id = (el.id || '').toLowerCase();
+    const cls = typeof el.className === 'string' ? el.className.toLowerCase() : '';
+    if (id.includes('lamp') || cls.includes('lamp')) return true;
+    if (el.matches('iframe[src*="lamp-live-chat"]')) return true;
+    if (el.querySelector && el.querySelector('iframe[src*="lamp-live-chat"]')) return true;
+    if (el.shadowRoot && el.parentElement === document.body && !el.classList.contains('site-header')) return true;
+    return false;
+  };
+  const tagLampHosts = () => {
+    for (const child of document.body.children) {
+      if (isLampNode(child)) child.setAttribute('data-lampchat-host', 'true');
+    }
+  };
+  const syncLampVisibility = () => {
+    tagLampHosts();
+    const open = Boolean(document.querySelector(MODAL_SEL));
+    document.documentElement.toggleAttribute('data-modal-open', open);
+    if (open && window.LampChat && typeof window.LampChat.close === 'function') {
+      try { window.LampChat.close(); } catch (_) {}
+    }
+  };
+  new MutationObserver(syncLampVisibility).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'hidden', 'aria-hidden']
+  });
+  syncLampVisibility();
 })();
 portfolioViewState.restore();
 </script>

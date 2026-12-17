@@ -2,7 +2,7 @@
 
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="web_standard" name="shell-type"/>
 <meta content="KINETIX is a low-latency biometric telemetry engine for Apple Watch, Wear OS, and Garmin devices with sub-second HRV, strain mapping, and haptic zone alerts." name="description"/>
 <title>KINETIX // High-Performance Biometric Telemetry Engine</title>
@@ -63,12 +63,24 @@
       animation: ecg-dash 25s linear infinite;
     }
     @keyframes watch-float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
     }
     .animate-watch-float {
       animation: watch-float 4.5s ease-in-out infinite;
       will-change: transform;
+    }
+    #watch-sequence-canvas {
+      background: transparent;
+      border: 0;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    #watch-sequence-canvas:focus-visible {
+      outline: 2px solid rgba(192, 245, 0, 0.7);
+      outline-offset: 4px;
+      border-radius: 1rem;
     }
     @keyframes iphone-float {
       0%, 100% { transform: translateY(0px); }
@@ -377,12 +389,14 @@
 <!-- RIGHT COLUMN: Hardware Showcase (Canvas Sequence: Assembled <-> Exploded) -->
 <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center">
 <div class="w-full rounded-2xl p-1 sm:p-4 md:p-6 relative overflow-visible">
-<!-- Expansive, smooth radial ambient lime glow that fades seamlessly without rectangular clipping -->
-<div class="pointer-events-none absolute -inset-10 sm:-inset-16 rounded-full" style="background: radial-gradient(circle at 50% 50%, rgba(192,245,0,0.22) 0%, rgba(192,245,0,0.12) 35%, rgba(192,245,0,0.03) 60%, rgba(12,14,16,0) 75%); filter: blur(30px);"></div>
+<!-- Expansive, smooth radial ambient lime glow without CSS blur filters that trigger iOS compositing seams -->
+<div class="pointer-events-none absolute -inset-10 sm:-inset-16 rounded-full" style="background: radial-gradient(circle at 50% 50%, rgba(192,245,0,0.26) 0%, rgba(192,245,0,0.14) 32%, rgba(192,245,0,0.04) 56%, rgba(192,245,0,0) 74%);"></div>
 <!-- Watch Visual Stage -->
-<div class="relative w-full max-w-[270px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-none mx-auto aspect-[4/3] sm:aspect-square flex items-center justify-center my-1 sm:my-2 overflow-visible">
-<!-- Canvas Image Sequence Player -->
-<canvas aria-label="Kinetix Smartwatch Hardware Animation" class="relative z-10 w-full h-full object-contain cursor-pointer animate-watch-float filter drop-shadow-[0_0_42px_rgba(192,245,0,0.35)]" id="watch-sequence-canvas" role="button" tabindex="0" title="Click to assemble or disassemble watch"></canvas>
+<div class="relative w-full max-w-[260px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-none mx-auto aspect-square flex items-center justify-center my-1 sm:my-2 overflow-visible">
+<!-- Canvas Image Sequence Player (float animation on wrapper to avoid iOS canvas compositing border artifacts) -->
+<div class="relative z-10 w-full h-full flex items-center justify-center animate-watch-float">
+<canvas aria-label="Kinetix Smartwatch Hardware Animation" class="block w-full h-full cursor-pointer select-none" height="800" id="watch-sequence-canvas" role="button" tabindex="0" title="Click to assemble or disassemble watch" width="800"></canvas>
+</div>
 
 <!-- HUD Overlays for Assembled State (desktop lg+ only) -->
 <div class="hidden lg:block absolute inset-0 z-20 pointer-events-none transition-opacity duration-300 opacity-100" id="hud-assembled">
@@ -1343,12 +1357,9 @@
 
       if (!canvas) return;
 
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
       const totalFrames = 27;
-      const sequenceFolder = './kinetix%20watch%20animation/';
       const frames = new Array(totalFrames);
-      const processedFrames = new Array(totalFrames);
-      let canReadPixels = true;
 
       let currentFrame = 0;      // 0 = 01.webp (Assembled), 26 = 27.webp (Disassembled)
       let targetFrame = 0;
@@ -1359,83 +1370,6 @@
 
       const FRAME_DATA = ["assets/1/asset-03-6e37e6321101.webp", "assets/1/asset-04-5f1c46659413.webp", "assets/1/asset-05-053ebbdedabd.webp", "assets/1/asset-06-1773a9688f7c.webp", "assets/1/asset-07-77dd34aba0ac.webp", "assets/1/asset-08-855d37e01057.webp", "assets/1/asset-09-820be3157275.webp", "assets/1/asset-10-5c516370c934.webp", "assets/1/asset-11-305e89552edb.webp", "assets/1/asset-12-f45fefcb34d4.webp", "assets/1/asset-13-1dfb3fa86ef5.webp", "assets/1/asset-14-8e8115bbc4c1.webp", "assets/1/asset-15-a3825cccf43f.webp", "assets/1/asset-16-d53235176caf.webp", "assets/1/asset-17-38d1b58d7e4b.webp", "assets/1/asset-18-843beb39e3e3.webp", "assets/1/asset-19-52a701a5c258.webp", "assets/1/asset-20-d78ab3a59f1f.webp", "assets/1/asset-21-c7ba1ff97591.webp", "assets/1/asset-22-696837b6c3a5.webp", "assets/1/asset-23-14b169256c27.webp", "assets/1/asset-24-44b3b0e01992.webp", "assets/1/asset-25-e535a6246ea2.webp", "assets/1/asset-26-09cd55d2ca42.webp", "assets/1/asset-27-1dc8161f93cb.webp", "assets/1/asset-28-a668f074c64d.webp", "assets/1/asset-29-187be85b56b0.webp"];
       function getFrameUrl(index) { return FRAME_DATA[index]; }
-
-      function removeWhiteBackground(img) {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        const offscreen = document.createElement('canvas');
-        offscreen.width = w;
-        offscreen.height = h;
-        const octx = offscreen.getContext('2d', { willReadFrequently: true });
-        octx.drawImage(img, 0, 0, w, h);
-
-        const imageData = octx.getImageData(0, 0, w, h);
-        const data = imageData.data;
-        const total = w * h;
-        const visited = new Uint8Array(total);
-        const queue = new Int32Array(total);
-        let head = 0;
-        let tail = 0;
-
-        function isNearWhite(idx) {
-          const p = idx * 4;
-          const r = data[p];
-          const g = data[p + 1];
-          const b = data[p + 2];
-          const max = r > g ? (r > b ? r : b) : (g > b ? g : b);
-          const min = r < g ? (r < b ? r : b) : (g < b ? g : b);
-          return min >= 225 && (max - min) <= 28;
-        }
-
-        // Seed flood fill from all 4 edges so interior white (like the K logo) stays intact
-        for (let x = 0; x < w; x++) {
-          const top = x;
-          const bot = (h - 1) * w + x;
-          if (!visited[top] && isNearWhite(top)) { visited[top] = 1; queue[tail++] = top; }
-          if (!visited[bot] && isNearWhite(bot)) { visited[bot] = 1; queue[tail++] = bot; }
-        }
-        for (let y = 1; y < h - 1; y++) {
-          const left = y * w;
-          const right = y * w + (w - 1);
-          if (!visited[left] && isNearWhite(left)) { visited[left] = 1; queue[tail++] = left; }
-          if (!visited[right] && isNearWhite(right)) { visited[right] = 1; queue[tail++] = right; }
-        }
-
-        while (head < tail) {
-          const idx = queue[head++];
-          data[idx * 4 + 3] = 0;
-
-          const x = idx % w;
-          const y = (idx - x) / w;
-
-          if (x > 0) { const n = idx - 1; if (!visited[n] && isNearWhite(n)) { visited[n] = 1; queue[tail++] = n; } }
-          if (x < w - 1) { const n = idx + 1; if (!visited[n] && isNearWhite(n)) { visited[n] = 1; queue[tail++] = n; } }
-          if (y > 0) { const n = idx - w; if (!visited[n] && isNearWhite(n)) { visited[n] = 1; queue[tail++] = n; } }
-          if (y < h - 1) { const n = idx + w; if (!visited[n] && isNearWhite(n)) { visited[n] = 1; queue[tail++] = n; } }
-        }
-
-        // Soften 1px fringe around removed background
-        for (let i = 0; i < total; i++) {
-          if (visited[i]) continue;
-          const x = i % w;
-          const y = (i - x) / w;
-          const touchesBg =
-            (x > 0 && visited[i - 1]) ||
-            (x < w - 1 && visited[i + 1]) ||
-            (y > 0 && visited[i - w]) ||
-            (y < h - 1 && visited[i + w]);
-          if (touchesBg) {
-            const p = i * 4;
-            const lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
-            if (lum > 180) {
-              data[p + 3] = Math.round(data[p + 3] * Math.max(0, (245 - lum) / 65));
-            }
-          }
-        }
-
-        octx.putImageData(imageData, 0, 0);
-        return offscreen;
-      }
 
       function getNearestLoadedFrame(index) {
         const direct = frames[index];
@@ -1459,25 +1393,8 @@
           canvas.height = img.naturalHeight;
         }
 
-        let source = img;
-        if (canReadPixels) {
-          if (!processedFrames[index]) {
-            try {
-              processedFrames[index] = removeWhiteBackground(img);
-            } catch (err) {
-              // Fallback for file:// where canvas pixel read is restricted
-              canReadPixels = false;
-              canvas.style.mixBlendMode = 'multiply';
-              canvas.style.filter = 'contrast(1.06) brightness(1.04)';
-            }
-          }
-          if (canReadPixels && processedFrames[index]) {
-            source = processedFrames[index];
-          }
-        }
-
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       }
 
       function updateHudOverlays() {
@@ -1557,12 +1474,17 @@
         remainingLoaded = true;
         for (let i = 1; i < totalFrames; i++) {
           const img = new Image();
+          img.decoding = 'async';
           img.src = getFrameUrl(i);
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {});
+          }
           frames[i] = img;
         }
       }
 
       const firstImg = new Image();
+      firstImg.decoding = 'async';
       firstImg.src = getFrameUrl(0);
       firstImg.onload = () => {
         if (currentFrame === 0) drawFrame(0);
