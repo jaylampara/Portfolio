@@ -44,6 +44,17 @@ button { cursor: pointer; }
 #signal-canvas { position: fixed; width: 100%; height: 100%; z-index: -1; top: 0; left: 0; pointer-events: none; opacity: .48; }
 html.is-embedded #signal-canvas { display: none !important; }
 html.is-embedded *, html.is-embedded *::before, html.is-embedded *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-android .noise { display: none !important; }
+html.is-android *, html.is-android *::before, html.is-android *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-android .site-header::before { background: rgba(10, 13, 13, 0.92) !important; }
+html.is-android[data-theme="light"] .site-header::before { background: rgba(236, 241, 238, 0.94) !important; }
+html.is-android .theme-toggle { background: rgba(13, 17, 16, 0.9) !important; }
+html.is-android[data-theme="light"] .theme-toggle { background: rgba(242, 246, 244, 0.94) !important; }
+html.is-android .mobile-nav, html.is-android .showreel-sticky-head { background: rgba(11, 14, 14, 0.96) !important; }
+html.is-android[data-theme="light"] .mobile-nav, html.is-android[data-theme="light"] .showreel-sticky-head { background: rgba(240, 245, 242, 0.96) !important; }
+html.is-android .button-secondary, html.is-android .node { background-color: rgba(13, 17, 16, 0.88) !important; }
+html.is-android[data-theme="light"] .button-secondary, html.is-android[data-theme="light"] .node { background-color: rgba(242, 246, 244, 0.92) !important; }
+html.is-android .showreel-modal, html.is-android .resume-modal { background: rgba(4, 7, 6, 0.92) !important; }
 
 /* Click ripple for empty areas (no link, text or running animation under the pointer) */
 .click-ripple-layer { position: fixed; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
@@ -3247,6 +3258,8 @@ html[data-modal-open] [data-lampchat-host] {
 document.documentElement.classList.add('js');
 const isEmbeddedFrame = (() => { try { return window.self !== window.top; } catch (error) { return true; } })();
 if (isEmbeddedFrame) document.documentElement.classList.add('is-embedded');
+const isAndroid = /Android/i.test(navigator.userAgent || '');
+if (isAndroid) document.documentElement.classList.add('is-android');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -7769,11 +7782,19 @@ const initReviewsInteraction = (viewport, track) => {
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
+  let reviewInView = true;
+  const startReviewLoop = () => {
+    if (reducedMotion || reviewMarqueeState.raf || !reviewInView || document.hidden) return;
+    reviewMarqueeState.lastTime = 0;
+    reviewMarqueeState.raf = window.requestAnimationFrame(tick);
+  };
   const tick = (now) => {
+    reviewMarqueeState.raf = 0;
+    if (!reviewInView || document.hidden) return;
     const dt = reviewMarqueeState.lastTime ? Math.min(0.05, (now - reviewMarqueeState.lastTime) / 1000) : 0;
     reviewMarqueeState.lastTime = now;
-    const modalOpen = Boolean(document.querySelector('.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])'));
-    if (!reducedMotion && reviewMarqueeState.halfWidth > 0 && !reviewMarqueeState.dragging && !document.hidden && !modalOpen) {
+    const modalOpen = document.documentElement.hasAttribute('data-modal-open');
+    if (!reducedMotion && reviewMarqueeState.halfWidth > 0 && !reviewMarqueeState.dragging && !modalOpen) {
       if (Math.abs(reviewMarqueeState.velocity) > 6) {
         reviewMarqueeState.offset = wrapReviewOffset(reviewMarqueeState.offset + reviewMarqueeState.velocity * dt);
         reviewMarqueeState.velocity *= Math.pow(0.05, dt);
@@ -7786,7 +7807,22 @@ const initReviewsInteraction = (viewport, track) => {
     }
     reviewMarqueeState.raf = window.requestAnimationFrame(tick);
   };
-  if (!reducedMotion) reviewMarqueeState.raf = window.requestAnimationFrame(tick);
+  if ('IntersectionObserver' in window) {
+    const reviewIo = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => entry.isIntersecting);
+      reviewInView = visible;
+      if (visible) startReviewLoop();
+      else if (reviewMarqueeState.raf) {
+        window.cancelAnimationFrame(reviewMarqueeState.raf);
+        reviewMarqueeState.raf = 0;
+      }
+    }, { rootMargin: '120px 0px' });
+    reviewIo.observe(viewport);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) startReviewLoop();
+  });
+  startReviewLoop();
 };
 
 const renderReviewMarquee = (reviews) => {
@@ -8675,12 +8711,13 @@ if (!reducedMotion && !isEmbeddedFrame) {
   const ctx = canvas.getContext('2d');
   let width, height, particles;
   const setCanvasSize = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = isAndroid ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth; height = window.innerHeight;
-    canvas.width = width * ratio; canvas.height = height * ratio;
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(55, Math.floor(width / 23));
+    const maxCount = isAndroid ? 18 : 55;
+    const count = Math.min(maxCount, Math.floor(width / 23));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width, y: Math.random() * height,
       vx: (Math.random() - .5) * .17, vy: (Math.random() - .5) * .17,
@@ -8689,22 +8726,36 @@ if (!reducedMotion && !isEmbeddedFrame) {
   };
   let particleRaf = 0;
   let pauseTimer = 0;
+  let scrollPauseTimer = 0;
+  let isScrollingAndroid = false;
   let lastDraw = 0;
+  const minFrameMs = isAndroid ? 55 : 32;
   const isModalBlocking = () => document.body.style.overflow === 'hidden'
-    || Boolean(document.querySelector('.showreel-modal.is-open, .resume-modal.is-open, .contact-modal.is-open, .lightbox:not([hidden]), .portrait-burst:not([hidden])'));
+    || document.documentElement.hasAttribute('data-modal-open');
   const scheduleParticles = () => {
-    if (document.hidden || particleRaf || pauseTimer) return;
+    if (document.hidden || particleRaf || pauseTimer || isScrollingAndroid) return;
     if (isModalBlocking()) {
       pauseTimer = window.setTimeout(() => { pauseTimer = 0; scheduleParticles(); }, 250);
       return;
     }
     particleRaf = requestAnimationFrame(draw);
   };
+  if (isAndroid) {
+    window.addEventListener('scroll', () => {
+      isScrollingAndroid = true;
+      if (particleRaf) { cancelAnimationFrame(particleRaf); particleRaf = 0; }
+      window.clearTimeout(scrollPauseTimer);
+      scrollPauseTimer = window.setTimeout(() => {
+        isScrollingAndroid = false;
+        scheduleParticles();
+      }, 160);
+    }, { passive: true });
+  }
   const draw = (now = 0) => {
     particleRaf = 0;
-    if (document.hidden) return;
+    if (document.hidden || isScrollingAndroid) return;
     if (isModalBlocking()) { scheduleParticles(); return; }
-    if (now && lastDraw && now - lastDraw < 32) {
+    if (now && lastDraw && now - lastDraw < minFrameMs) {
       particleRaf = requestAnimationFrame(draw);
       return;
     }
@@ -8715,7 +8766,24 @@ if (!reducedMotion && !isEmbeddedFrame) {
       const p = particles[i]; p.x += p.vx; p.y += p.vy;
       if (p.x < 0 || p.x > width) p.vx *= -1;
       if (p.y < 0 || p.y > height) p.vy *= -1;
-      ctx.beginPath(); ctx.fillStyle = lightInk ? (i % 3 === 0 ? 'rgba(97,134,1,.44)' : 'rgba(13,127,102,.42)') : 'rgba(143,255,214,.38)'; ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!lightInk) {
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(143,255,214,.38)';
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.moveTo(p.x + p.size, p.y);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    } else {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.beginPath(); ctx.fillStyle = i % 3 === 0 ? 'rgba(97,134,1,.44)' : 'rgba(13,127,102,.42)'; ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j]; const dx = p.x - q.x; const dy = p.y - q.y; const d2 = dx * dx + dy * dy;
         if (d2 < 11025) {
@@ -8739,16 +8807,17 @@ if (!reducedMotion && !isEmbeddedFrame) {
   const headerEl = document.querySelector('.site-header');
   const navLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"]'));
   let scrollRaf = 0;
+  let cachedMaxScroll = 1;
 
   const updateScrollChrome = () => {
     scrollRaf = 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const progress = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
     if (progressEl && !reducedMotion) progressEl.style.setProperty('--scroll-p', progress.toFixed(4));
     if (headerEl) headerEl.classList.toggle('is-scrolled', window.scrollY > 24);
   };
 
   const syncHeaderOffset = () => {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if (!headerEl) return;
     const h = Math.round(headerEl.getBoundingClientRect().height);
     if (h > 0) document.documentElement.style.setProperty('--header-line-offset', `${h - 1}px`);
@@ -8756,7 +8825,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
 
   syncHeaderOffset();
   updateScrollChrome();
-  window.addEventListener('resize', syncHeaderOffset);
+  window.addEventListener('resize', syncHeaderOffset, { passive: true });
+  window.addEventListener('load', syncHeaderOffset, { passive: true });
   window.addEventListener('scroll', () => {
     if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollChrome);
   }, { passive: true });
@@ -9613,8 +9683,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
     const r = stageEl.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return;
     W = r.width; H = r.height;
-    dpr = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1;
-    cw = W < 520 ? 6 : 10;
+    dpr = isAndroid ? 1 : ((window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1);
+    cw = isAndroid ? (W < 520 ? 8 : 12) : (W < 520 ? 6 : 10);
     ch = cw * 2;
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
@@ -9640,8 +9710,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
     const r = hero.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return;
     bgW = r.width; bgH = r.height;
-    bgDpr = (window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1;
-    bgCw = bgW < 520 ? 8 : 11;
+    bgDpr = isAndroid ? 1 : ((window.devicePixelRatio || 1) >= 1.5 ? 1.5 : 1);
+    bgCw = isAndroid ? (bgW < 520 ? 10 : 13) : (bgW < 520 ? 8 : 11);
     bgCh = bgCw * 2;
     bgCv.width = Math.round(bgW * bgDpr);
     bgCv.height = Math.round(bgH * bgDpr);
@@ -9668,6 +9738,7 @@ if (!reducedMotion && !isEmbeddedFrame) {
   const drawBg = (t) => {
     bgRaf = 0;
     if (!bgCtx || dead || !bgCols) return;
+    if (isAndroid && bgLast && t - bgLast < 36) { if (vis) bgRaf = requestAnimationFrame(drawBg); return; }
     const dt = Math.min(0.05, (t - (bgLast || t)) / 1000);
     bgLast = t;
     let busy = false;
@@ -9754,6 +9825,7 @@ if (!reducedMotion && !isEmbeddedFrame) {
   const draw = (t) => {
     raf = 0;
     if (dead || !cols) return;
+    if (isAndroid && last && t - last < 36) { if (vis) raf = requestAnimationFrame(draw); return; }
     const dt = Math.min(0.05, (t - (last || t)) / 1000);
     last = t;
     let busy = false;
@@ -10655,7 +10727,9 @@ if (!reducedMotion && !isEmbeddedFrame) {
       if (isLampNode(child)) child.setAttribute('data-lampchat-host', 'true');
     }
   };
+  let lampSyncRaf = 0;
   const syncLampVisibility = () => {
+    lampSyncRaf = 0;
     tagLampHosts();
     const open = Boolean(document.querySelector(MODAL_SEL));
     document.documentElement.toggleAttribute('data-modal-open', open);
@@ -10663,7 +10737,23 @@ if (!reducedMotion && !isEmbeddedFrame) {
       try { window.LampChat.close(); } catch (_) {}
     }
   };
-  new MutationObserver(syncLampVisibility).observe(document.body, {
+  const scheduleLampSync = (mutations) => {
+    if (lampSyncRaf) return;
+    if (mutations) {
+      let relevant = false;
+      for (let i = 0; i < mutations.length; i++) {
+        const m = mutations[i];
+        if (m.type === 'childList' && m.target === document.body) { relevant = true; break; }
+        const el = m.target;
+        if (el instanceof Element && el.matches('.showreel-modal, .resume-modal, .contact-modal, .lightbox, .portrait-burst, [role="dialog"]')) {
+          relevant = true; break;
+        }
+      }
+      if (!relevant) return;
+    }
+    lampSyncRaf = window.requestAnimationFrame(syncLampVisibility);
+  };
+  new MutationObserver(scheduleLampSync).observe(document.body, {
     childList: true,
     subtree: true,
     attributes: true,
