@@ -9583,6 +9583,8 @@ if (!reducedMotion && !isEmbeddedFrame) {
   let bgFront = -3, bgFrontTo = 0, bgFrontT = 1, bgFrontMs = 900, bgRaf = 0, bgLast = 0;
   let bgPx = -9999, bgPy = -9999, bgMoved = 0;
 
+  let bgCopyRect = null;
+  const heroCopyEl = hero.querySelector('.hero-copy');
   const bgSize = () => {
     if (!bgCv || !bgCtx) return;
     const r = hero.getBoundingClientRect();
@@ -9595,6 +9597,17 @@ if (!reducedMotion && !isEmbeddedFrame) {
     bgCv.height = Math.round(bgH * bgDpr);
     bgCols = Math.ceil(bgW / bgCw);
     bgRows = Math.ceil(bgH / bgCh);
+    if (heroCopyEl) {
+      const cr = heroCopyEl.getBoundingClientRect();
+      bgCopyRect = {
+        cx: (cr.left - r.left) + cr.width * 0.45,
+        cy: (cr.top - r.top) + cr.height * 0.48,
+        rx: Math.max(220, cr.width * 0.72),
+        ry: Math.max(160, cr.height * 0.78)
+      };
+    } else {
+      bgCopyRect = null;
+    }
     const keep = bgBase.length ? bgBase[0] : 0;
     bgHeat = new Float32Array(bgCols * bgRows);
     bgBase = new Float32Array(bgRows).fill(keep);
@@ -9621,37 +9634,62 @@ if (!reducedMotion && !isEmbeddedFrame) {
     bgCtx.textBaseline = 'top';
     const R = bgW < 520 ? 96 : 165, R2 = R * R;
     const near = t - bgMoved < 2400 && bgPx > -999;
+    const light = isLight();
+    const ambient = light ? 0.34 : 0.36;
+    let baseSum = 0;
     for (let r = 0; r < bgRows; r++) {
       const b = bgBase[r] + (bgWant[r] - bgBase[r]) * Math.min(1, dt * 9);
       bgBase[r] = Math.abs(bgWant[r] - b) < 0.004 ? bgWant[r] : b;
+      baseSum += bgBase[r];
       if (bgBase[r] !== bgWant[r]) busy = true;
     }
+    const baseAvg = bgRows ? baseSum / bgRows : 0;
     for (let r = 0; r < bgRows; r++) {
       const y = r * bgCh;
+      const cy = y + bgCh * 0.5;
       const onFront = bgFront > -2 && Math.abs(r - bgFront) < 1.6;
+      const baseStrength = Math.max(ambient, bgBase[r] * 0.78);
       for (let q = 0; q < bgCols; q++) {
         const i = r * bgCols + q;
+        const x = q * bgCw;
+        const cx = x + bgCw * 0.5;
         let h = bgHeat[i];
         if (near) {
-          const dx = q * bgCw + bgCw / 2 - bgPx, dy = y + bgCh / 2 - bgPy, d2 = dx * dx + dy * dy;
+          const dx = cx - bgPx, dy = cy - bgPy, d2 = dx * dx + dy * dy;
           if (d2 < R2) { const f = Math.min(1, (1 - d2 / R2) * 1.45); if (f > h) h = f; }
         }
         h = Math.max(0, h - dt * 1.1);
         bgHeat[i] = h;
-        const g = Math.max(h, bgBase[r] * 0.72);
+        const g = Math.max(h, baseStrength);
         if (g < 0.02) continue;
         busy = busy || h > 0.02;
-        const light = isLight();
         const maxAlpha = onFront ? (light ? 0.36 : 0.28) : (light ? 0.24 : 0.17);
         bgCtx.globalAlpha = Math.min(maxAlpha, g * maxAlpha);
         bgCtx.fillStyle = (onFront || (i % 7 === 0)) ? `rgb(${rgb.a})` : `rgb(${rgb.i})`;
-        bgCtx.fillText(SRC[(i * 3) % SRC.length], q * bgCw, y + 2);
+        bgCtx.fillText(SRC[(i * 3) % SRC.length], x, y + 2);
       }
     }
     if (bgFront > -2 && bgFront < bgRows + 1) {
       bgCtx.globalAlpha = 0.22;
       bgCtx.fillStyle = `rgb(${rgb.a})`;
       bgCtx.fillRect(0, (bgFront + 1) * bgCh, bgW, 1);
+    }
+    if (bgCopyRect) {
+      const peak = 0.62 - baseAvg * 0.24;
+      bgCtx.save();
+      bgCtx.globalCompositeOperation = 'destination-out';
+      bgCtx.globalAlpha = 1;
+      bgCtx.translate(bgCopyRect.cx, bgCopyRect.cy);
+      bgCtx.scale(bgCopyRect.rx, bgCopyRect.ry);
+      const grad = bgCtx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      grad.addColorStop(0, `rgba(0,0,0,${peak})`);
+      grad.addColorStop(0.32, `rgba(0,0,0,${(peak * 0.82).toFixed(3)})`);
+      grad.addColorStop(0.62, `rgba(0,0,0,${(peak * 0.42).toFixed(3)})`);
+      grad.addColorStop(0.84, `rgba(0,0,0,${(peak * 0.12).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      bgCtx.fillStyle = grad;
+      bgCtx.fillRect(-1.2, -1.2, 2.4, 2.4);
+      bgCtx.restore();
     }
     bgCtx.globalAlpha = 1;
     if ((busy || near) && vis) bgRaf = requestAnimationFrame(drawBg);
