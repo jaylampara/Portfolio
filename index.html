@@ -1305,11 +1305,11 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
 @media (min-width: 810px) and (max-width: 1099px) {
   .hp-stage {
     -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .28) 22%, rgba(0, 0, 0, .82) 56%, #000 78%),
-      linear-gradient(to top, transparent 0%, #000 36%);
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .42) 18%, #000 46%),
+      linear-gradient(to top, transparent 0%, #000 32%);
     mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .28) 22%, rgba(0, 0, 0, .82) 56%, #000 78%),
-      linear-gradient(to top, transparent 0%, #000 36%);
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .42) 18%, #000 46%),
+      linear-gradient(to top, transparent 0%, #000 32%);
   }
 }
 .hero-wrap {
@@ -1439,14 +1439,8 @@ html[data-theme="light"] .hp-img-light { opacity: 1; mix-blend-mode: multiply; }
   .hp { left: 0; right: 0; top: 0; bottom: auto; height: min(118vw, 560px); }
   .hp-hud { left: 20px; right: 20px; top: 0; bottom: auto; height: min(118vw, 560px); }
   .hp-stage {
-    -webkit-mask-image:
-      linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%),
-      linear-gradient(to bottom, transparent 0%, #000 22%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%),
-      linear-gradient(to bottom, transparent 0%, #000 22%);
-    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%);
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, .45) 22%, #000 48%);
   }
   .hero-wrap { width: 100%; padding: 0 20px; }
   .hero-body { padding: calc(min(118vw, 560px) - 150px) 0 44px; align-items: flex-start; }
